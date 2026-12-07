@@ -18,7 +18,7 @@ function SkillName({ item }: { item: string }) {
     <span className="skill-name">
       {logo && (
         <span className="skill-logo" aria-hidden="true">
-          <img src={logo} alt="" width={16} height={16} loading="lazy" />
+          <img src={logo} alt="" width={16} height={16} />
         </span>
       )}
       {item}
@@ -26,40 +26,23 @@ function SkillName({ item }: { item: string }) {
   );
 }
 
-/** Compact form for the home page: every skill, linked when a project shows it. */
+/** Home page form: every skill grouped by area, with tool logos. */
 export function SkillsSummary() {
   return (
-    <dl className="skills-summary">
+    <div className="skill-cards">
       {skillGroups.map((group) => (
-        <div key={group.title}>
-          <dt>{group.title}</dt>
-          <dd>
-            <ul>
-              {group.items.map((item) => {
-                const evidence = evidenceFor(item);
-                return (
-                  <li key={item}>
-                    {evidence ? (
-                      <Link
-                        href={evidence.href}
-                        title={`Shown in ${evidence.project.title}`}
-                        aria-label={`${item}, shown in ${evidence.project.title}`}
-                      >
-                        {item}
-                      </Link>
-                    ) : (
-                      <span className="is-familiar" title="Familiarity">
-                        {item}
-                      </span>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
-          </dd>
-        </div>
+        <section className="skill-card" key={group.title}>
+          <h3>{group.title}</h3>
+          <ul className="skill-chips">
+            {group.items.map((item) => (
+              <li key={item}>
+                <SkillName item={item} />
+              </li>
+            ))}
+          </ul>
+        </section>
       ))}
-    </dl>
+    </div>
   );
 }
 

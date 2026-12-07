@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { ProjectIndex } from '@/components/portfolio/ProjectCard';
+import { ProjectGrid } from '@/components/portfolio/ProjectCard';
 import { projects } from '@/data/projects';
 
 export const metadata: Metadata = {
@@ -15,11 +15,11 @@ export default function ProjectsPage() {
         <h1>Projects</h1>
         <p>
           {projects.length} projects in machine learning, data analysis and
-          backend development. Each case study covers the problem, the approach,
-          what the results do and don’t show, and what I would do next.
+          backend development, including my completed internship project. Open a
+          project to see the problem, my approach and the results.
         </p>
       </header>
-      <ProjectIndex projects={projects} headingLevel={2} />
+      <ProjectGrid projects={projects} headingLevel={2} />
     </main>
   );
 }

@@ -1,50 +1,131 @@
 import Link from 'next/link';
+import { Download, Mail, MapPin } from 'lucide-react';
+import { GithubIcon, LinkedInIcon } from '@/components/portfolio/BrandIcons';
 import { ContactCTA } from '@/components/portfolio/ContactCTA';
-import { ModelCard } from '@/components/portfolio/ModelCard';
-import { ProjectIndex } from '@/components/portfolio/ProjectCard';
+import { EducationTimeline } from '@/components/portfolio/EducationTimeline';
+import { ExperienceList } from '@/components/portfolio/ExperienceList';
+import { ProjectGrid } from '@/components/portfolio/ProjectCard';
+import { QuickFacts } from '@/components/portfolio/QuickFacts';
 import { SectionHeading } from '@/components/portfolio/SectionHeading';
 import { SkillsSummary } from '@/components/portfolio/SkillsGrid';
-import { profile } from '@/data/profile';
+import { education } from '@/data/education';
+import { profile, technicalInterests } from '@/data/profile';
 import { projects } from '@/data/projects';
 
 export default function Home() {
-  const [firstName, ...lastName] = profile.name.split(' ');
+  const [current] = education;
 
   return (
     <main id="main-content" className="home-page" tabIndex={-1}>
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-copy">
-          <h1 id="hero-title" className="hero-name">
-            <span>{firstName}</span> <span>{lastName.join(' ')}</span>
-          </h1>
-          <p className="hero-role">
-            Data scientist and machine-learning engineer
+          <p className="badge badge-green hero-badge">
+            <span className="status-dot" aria-hidden="true" />
+            Open to a {profile.internship.durationLabel} PFE internship from{' '}
+            {profile.internship.startDate}
           </p>
+          <div className="hero-identity">
+            <span className="avatar" aria-hidden="true">
+              KK
+            </span>
+            <div>
+              <h1 id="hero-title">{profile.name}</h1>
+              <p className="hero-role">{profile.role}</p>
+            </div>
+          </div>
           <p className="hero-lead">
-            {profile.positioning} I care as much about the evaluation and the
-            software around a model as about the model itself.
+            Master’s student in {current.field} at {current.institution}. I
+            build machine-learning models and the applications around them, from
+            data collection and analysis to dashboards and APIs.
+          </p>
+          <p className="hero-location">
+            <MapPin size={16} aria-hidden="true" />
+            {profile.location}
           </p>
           <div className="hero-actions">
-            <Link className="button button-primary" href="#projects">
-              See the projects
-            </Link>
             {profile.resume.available && (
               <a
-                className="button button-secondary"
+                className="button button-primary"
                 href={profile.resume.path}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="View CV (opens in a new tab)"
+                download="Khalid-Karroum-CV.pdf"
               >
-                View CV
+                <Download size={17} aria-hidden="true" />
+                Download CV
               </a>
             )}
-            <a className="hero-email" href={`mailto:${profile.email}`}>
-              {profile.email}
+            <a
+              className="button button-secondary"
+              href={`mailto:${profile.email}`}
+            >
+              <Mail size={17} aria-hidden="true" />
+              Email me
+            </a>
+            <a
+              className="icon-button icon-button-large"
+              href={profile.linkedIn}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn profile (opens in a new tab)"
+              title="LinkedIn"
+            >
+              <LinkedInIcon size={19} />
+            </a>
+            <a
+              className="icon-button icon-button-large"
+              href={profile.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub profile (opens in a new tab)"
+              title="GitHub"
+            >
+              <GithubIcon size={20} />
             </a>
           </div>
         </div>
-        <ModelCard />
+        <QuickFacts />
+      </section>
+
+      <section
+        id="about"
+        className="home-section about-section"
+        aria-labelledby="about-title"
+      >
+        <SectionHeading title="About me" id="about-title" />
+        <div className="about-columns">
+          <div>
+            <p>
+              I enjoy connecting the pieces of a data project: understanding the
+              problem, preparing the data, testing a model, and turning it into
+              something people can use. I’m especially interested in financial
+              data, anomaly detection, and putting models into real
+              applications.
+            </p>
+            <p>
+              I like to start with a simple baseline, test my assumptions, and
+              say clearly what a result does and doesn’t show.
+            </p>
+            <Link className="text-link" href="/about">
+              Read more about me
+            </Link>
+          </div>
+          <div>
+            <h3 className="small-heading">Areas of interest</h3>
+            <ul className="tech-tags plain-tags">
+              {technicalInterests.map((interest) => (
+                <li key={interest}>{interest}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="experience"
+        className="home-section"
+        aria-labelledby="experience-title"
+      >
+        <SectionHeading title="Experience" id="experience-title" />
+        <ExperienceList />
       </section>
 
       <section
@@ -57,22 +138,21 @@ export default function Home() {
           id="projects-title"
           action={
             <Link className="text-link" href="/projects">
-              All {projects.length} projects
+              View all projects
             </Link>
           }
         >
           <p>
-            From a completed internship to coursework and personal builds. Each
-            case study covers the problem, the approach, what the results do and
-            don’t show, and what I would do next.
+            Machine learning, data analysis and backend projects. Open a project
+            to see the problem, my approach and the results.
           </p>
         </SectionHeading>
-        <ProjectIndex projects={projects} />
+        <ProjectGrid projects={projects} />
       </section>
 
       <section
         id="skills"
-        className="home-section home-skills"
+        className="home-section"
         aria-labelledby="skills-title"
       >
         <SectionHeading
@@ -80,39 +160,20 @@ export default function Home() {
           id="skills-title"
           action={
             <Link className="text-link" href="/skills">
-              Skills with evidence
+              See where I used each skill
             </Link>
           }
-        >
-          <p>
-            Underlined skills link to the project where I used them. The rest
-            are tools and topics I know but haven’t published a project with
-            yet.
-          </p>
-        </SectionHeading>
+        />
         <SkillsSummary />
       </section>
 
       <section
-        id="about"
-        className="home-section home-about"
-        aria-labelledby="about-title"
+        id="education"
+        className="home-section"
+        aria-labelledby="education-title"
       >
-        <h2 id="about-title">How I work</h2>
-        <div className="home-about-body">
-          <p className="home-about-principle">
-            Start with a baseline. Test the assumptions. Write down the limits.
-          </p>
-          <p>
-            I’m drawn to financial data science, unusual patterns, and making a
-            model work inside a real application. In Price Monitor, none of the
-            more complex forecasters improved enough on a simple
-            last-known-price baseline to replace it, and the case study says so.
-          </p>
-          <Link className="text-link" href="/about">
-            More about me
-          </Link>
-        </div>
+        <SectionHeading title="Education" id="education-title" />
+        <EducationTimeline />
       </section>
 
       <ContactCTA />

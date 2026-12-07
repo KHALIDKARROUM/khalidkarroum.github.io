@@ -1,21 +1,21 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 import { useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Download, Menu, X } from 'lucide-react';
 import { profile } from '@/data/profile';
 import { ThemeToggle } from './ThemeToggle';
 
 const navigation = [
-  { label: 'Projects', href: '/projects' },
-  { label: 'Skills', href: '/skills' },
-  { label: 'About', href: '/about' },
-  { label: 'Contact', href: '/contact' },
+  { label: 'About', href: '/#about' },
+  { label: 'Experience', href: '/#experience' },
+  { label: 'Projects', href: '/#projects' },
+  { label: 'Skills', href: '/#skills' },
+  { label: 'Education', href: '/#education' },
+  { label: 'Contact', href: '/#contact' },
 ];
 
 export function SiteHeader() {
-  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const close = () => setMenuOpen(false);
 
@@ -28,10 +28,8 @@ export function SiteHeader() {
           aria-label={`${profile.name}, home`}
           onClick={close}
         >
-          <span className="wordmark-mark" aria-hidden="true">
-            <i />
-            <i />
-            <i />
+          <span className="avatar avatar-small" aria-hidden="true">
+            KK
           </span>
           {profile.name}
         </Link>
@@ -41,20 +39,23 @@ export function SiteHeader() {
           aria-label="Main navigation"
         >
           {navigation.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-current={
-                pathname?.startsWith(item.href) ? 'page' : undefined
-              }
-              onClick={close}
-            >
+            <Link key={item.href} href={item.href} onClick={close}>
               {item.label}
             </Link>
           ))}
         </nav>
         <div className="header-actions">
           <ThemeToggle />
+          {profile.resume.available && (
+            <a
+              className="button button-primary header-cv"
+              href={profile.resume.path}
+              download="Khalid-Karroum-CV.pdf"
+            >
+              <Download size={16} aria-hidden="true" />
+              Download CV
+            </a>
+          )}
           <button
             className="icon-button menu-toggle"
             type="button"
