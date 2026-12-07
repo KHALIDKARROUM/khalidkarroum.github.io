@@ -1,9 +1,8 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { ContactCTA } from '@/components/portfolio/ContactCTA';
 import { EducationTimeline } from '@/components/portfolio/EducationTimeline';
-import { experience } from '@/data/experience';
-import { languages, profile, technicalInterests } from '@/data/profile';
+import { ExperienceList } from '@/components/portfolio/ExperienceList';
+import { languages, technicalInterests } from '@/data/profile';
 
 export const metadata: Metadata = {
   title: 'About',
@@ -66,29 +65,7 @@ export default function AboutPage() {
       <section className="about-row" aria-labelledby="experience-title">
         <h2 id="experience-title">Experience</h2>
         <div className="about-body">
-          {experience.map((item) => (
-            <article className="experience-entry" key={item.id}>
-              <p className="experience-meta">{item.type}</p>
-              <h3>{item.role}</h3>
-              <p>{item.summary}</p>
-              <ul>
-                {item.highlights.map((highlight) => (
-                  <li key={highlight}>{highlight}</li>
-                ))}
-              </ul>
-              <ul className="tech-tags" aria-label="Technologies">
-                {item.technologies.map((tech) => (
-                  <li key={tech}>{tech}</li>
-                ))}
-              </ul>
-              <Link
-                className="text-link"
-                href={`/projects/${item.projectSlug}`}
-              >
-                Read the {item.project} case study
-              </Link>
-            </article>
-          ))}
+          <ExperienceList />
         </div>
       </section>
 
@@ -117,13 +94,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <ContactCTA title="Have something in mind?">
-        <p>
-          I’m open to conversations about data, machine learning, and things
-          worth building, and I’m looking for a {profile.internship.duration}{' '}
-          PFE internship starting in {profile.internship.startDate}.
-        </p>
-      </ContactCTA>
+      <ContactCTA />
     </main>
   );
 }

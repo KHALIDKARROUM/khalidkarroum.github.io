@@ -83,7 +83,7 @@ export default function RootLayout({
     <html lang="en" data-theme="light" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <meta name="theme-color" content="#f2f3ef" />
+        <meta name="theme-color" content="#f4f6f9" />
       </head>
       <body>
         <a className="skip-link" href="#main-content">
