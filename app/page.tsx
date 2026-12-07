@@ -1,152 +1,121 @@
 import Link from 'next/link';
-import {
-  ArrowDown,
-  ArrowRight,
-  ArrowUpRight,
-  Mail,
-  MapPin,
-} from 'lucide-react';
 import { ContactCTA } from '@/components/portfolio/ContactCTA';
-import { GithubIcon } from '@/components/portfolio/BrandIcons';
-import { PipelineVisual } from '@/components/portfolio/PipelineVisual';
-import { ProjectCard } from '@/components/portfolio/ProjectCard';
-import { ResumeLink } from '@/components/portfolio/ResumeLink';
+import { ModelCard } from '@/components/portfolio/ModelCard';
+import { ProjectIndex } from '@/components/portfolio/ProjectCard';
 import { SectionHeading } from '@/components/portfolio/SectionHeading';
-import { SkillsGrid } from '@/components/portfolio/SkillsGrid';
-import { projects } from '@/data/projects';
+import { SkillsSummary } from '@/components/portfolio/SkillsGrid';
 import { profile } from '@/data/profile';
+import { projects } from '@/data/projects';
 
 export default function Home() {
-  const [primaryRole, secondaryRole] = profile.role.split(' & ');
+  const [firstName, ...lastName] = profile.name.split(' ');
 
   return (
     <main id="main-content" className="home-page" tabIndex={-1}>
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-copy">
-          <Link className="availability-badge" href="/contact">
-            <span className="status-dot" aria-hidden="true" />
-            {profile.availability}
-          </Link>
-          <div className="hero-identity">
-            <span className="monogram" aria-hidden="true">
-              KK
-              <span />
-            </span>
-            <div>
-              <p>{profile.name}</p>
-              <span>
-                <MapPin size={12} aria-hidden="true" />
-                {profile.location}
-              </span>
-            </div>
-          </div>
-          <h1 id="hero-title">
-            {primaryRole}
-            {secondaryRole && (
-              <>
-                {' '}
-                <span className="hero-ampersand">&</span>
-                <span className="gradient-text">{secondaryRole}.</span>
-              </>
-            )}
+          <h1 id="hero-title" className="hero-name">
+            <span>{firstName}</span> <span>{lastName.join(' ')}</span>
           </h1>
-          <p className="hero-description">{profile.positioning}</p>
+          <p className="hero-role">
+            Data scientist and machine-learning engineer
+          </p>
+          <p className="hero-lead">
+            {profile.positioning} I care as much about the evaluation and the
+            software around a model as about the model itself.
+          </p>
           <div className="hero-actions">
             <Link className="button button-primary" href="#projects">
-              View my projects <ArrowRight size={17} aria-hidden="true" />
+              See the projects
             </Link>
-            <ResumeLink />
-            <a
-              className="button button-secondary"
-              href={`mailto:${profile.email}`}
-            >
-              <Mail size={16} aria-hidden="true" /> Email me
-            </a>
-            <a className="button button-secondary" href={profile.github}>
-              <GithubIcon size={17} />
-              GitHub <ArrowUpRight size={14} aria-hidden="true" />
+            {profile.resume.available && (
+              <a
+                className="button button-secondary"
+                href={profile.resume.path}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="View CV (opens in a new tab)"
+              >
+                View CV
+              </a>
+            )}
+            <a className="hero-email" href={`mailto:${profile.email}`}>
+              {profile.email}
             </a>
           </div>
-          <a className="scroll-cue" href="#about">
-            <ArrowDown size={13} aria-hidden="true" />
-            SCROLL TO EXPLORE
-          </a>
         </div>
-        <PipelineVisual />
+        <ModelCard />
       </section>
-      <section
-        id="about"
-        className="home-section about-personal-preview"
-        aria-labelledby="about-title"
-      >
-        <div className="personal-preview-heading">
-          <p className="eyebrow">A LITTLE ABOUT ME</p>
-          <h2 id="about-title">
-            Curious about data.
-            <br />
-            <span>Hands-on with ideas.</span>
-          </h2>
-          <p className="personal-preview-location">
-            <MapPin size={13} aria-hidden="true" /> {profile.location}
-          </p>
-        </div>
-        <div className="personal-preview-copy">
-          <p>
-            I’m {profile.name}. I work with data, machine learning, and
-            software. What I enjoy is connecting the pieces: understanding a
-            problem, testing an idea, and turning it into something useful.
-          </p>
-          <p>
-            I’m drawn to financial data science, unusual patterns, and the
-            challenge of making a model work as part of a real application.
-            Building is how I put those interests into practice.
-          </p>
-          <Link className="text-link" href="/about">
-            More about me <ArrowRight size={16} aria-hidden="true" />
-          </Link>
-        </div>
-      </section>
-      <section
-        id="skills"
-        className="home-section"
-        aria-labelledby="skills-title"
-      >
-        <div className="section-header-row">
-          <SectionHeading
-            label="THE TOOLKIT"
-            title="Skills"
-            id="skills-title"
-          />
-          <Link className="text-link" href="/skills">
-            Explore my skills <ArrowUpRight size={16} aria-hidden="true" />
-          </Link>
-        </div>
-        <SkillsGrid />
-      </section>
+
       <section
         id="projects"
         className="home-section"
         aria-labelledby="projects-title"
       >
-        <div className="section-header-row">
-          <SectionHeading
-            label="SELECTED WORK"
-            title="Projects"
-            id="projects-title"
-          />
-          <Link className="text-link" href="/projects">
-            All projects <ArrowUpRight size={16} aria-hidden="true" />
+        <SectionHeading
+          title="Projects"
+          id="projects-title"
+          action={
+            <Link className="text-link" href="/projects">
+              All {projects.length} projects
+            </Link>
+          }
+        >
+          <p>
+            From a completed internship to coursework and personal builds. Each
+            case study covers the problem, the approach, what the results do and
+            don’t show, and what I would do next.
+          </p>
+        </SectionHeading>
+        <ProjectIndex projects={projects} />
+      </section>
+
+      <section
+        id="skills"
+        className="home-section home-skills"
+        aria-labelledby="skills-title"
+      >
+        <SectionHeading
+          title="Skills"
+          id="skills-title"
+          action={
+            <Link className="text-link" href="/skills">
+              Skills with evidence
+            </Link>
+          }
+        >
+          <p>
+            Underlined skills link to the project where I used them. The rest
+            are tools and topics I know but haven’t published a project with
+            yet.
+          </p>
+        </SectionHeading>
+        <SkillsSummary />
+      </section>
+
+      <section
+        id="about"
+        className="home-section home-about"
+        aria-labelledby="about-title"
+      >
+        <h2 id="about-title">How I work</h2>
+        <div className="home-about-body">
+          <p className="home-about-principle">
+            Start with a baseline. Test the assumptions. Write down the limits.
+          </p>
+          <p>
+            I’m drawn to financial data science, unusual patterns, and making a
+            model work inside a real application. In Price Monitor, none of the
+            more complex forecasters improved enough on a simple
+            last-known-price baseline to replace it, and the case study says so.
+          </p>
+          <Link className="text-link" href="/about">
+            More about me
           </Link>
         </div>
-        <div className="project-list">
-          {projects.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
-          ))}
-        </div>
       </section>
-      <ContactCTA>
-        <p>{profile.availability}</p>
-      </ContactCTA>
+
+      <ContactCTA />
     </main>
   );
 }

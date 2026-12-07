@@ -1,18 +1,20 @@
 # Khalid Karroum — Portfolio
 
-A portfolio for data science, machine learning, and backend projects, with a dark technical design, blue accents, illustrated project cards, and responsive layouts.
+A portfolio for data science, machine learning, and backend projects. The design reads like an evaluation report: the home page opens with a "model card" summary (intended use, training, evaluation, limitations), the palette borrows matplotlib's default colors (blue, orange, green) on a neutral paper background, and every metric is shown next to its context.
+
+Type is set in Schibsted Grotesk, with IBM Plex Mono reserved for package and tool names. Both fonts are self-hosted through Fontsource, so the site makes no third-party font requests.
 
 The home page introduces Khalid and showcases his existing projects, skills, education, and contact links. Each section also has a dedicated page in the shared layout, with a link back home. Project details include the problem, implementation, evaluation context, limitations, and source code. The charts on project cards are decorative illustrations, not reported evaluation results.
 
-The theme button in the header switches between dark and light appearances and remembers the choice in your browser. Dark is the default. On narrow screens, the menu button opens the navigation.
+The theme button in the header switches between light and dark appearances and remembers the choice in your browser. Without a saved choice, the site follows the visitor's system setting and falls back to light. On narrow screens, the menu button opens the navigation.
 
 ## Pages
 
-- `/` — introduction, about, skills, project gallery, and contact
+- `/` — name and model card, project index, skills summary, working approach, and contact
 - `/projects` — all six projects, including Price Monitor
-- `/projects/[slug]` — project details
+- `/projects/[slug]` — project details, with an on-page index and evaluation tables
 - `/skills` — skill groups and technologies
-- `/about` — personal introduction, interests, working approach, current study, and completed internship project
+- `/about` — personal introduction, interests, working approach, internship experience, education, and languages
 - `/contact` — email, browser-viewable CV, detailed internship availability, and contact links
 
 ## Local setup
@@ -43,7 +45,8 @@ For the Vercel build, run `npm run build:vercel`.
 - `data/skills.ts` — skill groups
 - `data/education.ts` — education from baccalaureate to master’s studies and expected graduation
 - `data/experience.ts` — professional experience, project responsibilities, and technologies
-- `app/globals.css` — shared styles
+- `components/portfolio/ModelCard.tsx` — the home page summary, built from `data/profile.ts` and `data/education.ts`
+- `app/globals.css` — shared styles and color tokens for both themes
 
 Email, LinkedIn, GitHub, and the CV are shown on the Contact page and in the shared contact links. Edit `data/profile.ts` to maintain contact details and the preferred start, duration, target roles, and remote/relocation preferences. An undefined work preference is shown as “To discuss”; set it only when confirmed. Keep education and experience dates tied to confirmed information.
 

@@ -1,70 +1,67 @@
 import type { ReactNode } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import { profile } from '@/data/profile';
-import { ResumeLink } from './ResumeLink';
-import { ArrowUpRight, Mail, Phone } from 'lucide-react';
-import { GithubIcon, LinkedInIcon } from './BrandIcons';
 
 type ContactCTAProps = {
-  headingLevel?: 1 | 2;
+  title?: string;
   children?: ReactNode;
 };
 
-export function ContactCTA({ headingLevel = 2, children }: ContactCTAProps) {
-  const Heading = headingLevel === 1 ? 'h1' : 'h2';
+export function ContactLinks() {
+  return (
+    <ul className="contact-links">
+      <li>
+        <a href={`tel:${profile.phone.number}`}>
+          <span>Phone</span>
+          {profile.phone.display}
+        </a>
+      </li>
+      <li>
+        <a href={profile.linkedIn}>
+          <span>LinkedIn</span>
+          khalid-karroum <ArrowUpRight size={14} aria-hidden="true" />
+        </a>
+      </li>
+      <li>
+        <a href={profile.github}>
+          <span>GitHub</span>
+          {profile.github.split('/').pop()}{' '}
+          <ArrowUpRight size={14} aria-hidden="true" />
+        </a>
+      </li>
+      {profile.resume.available && (
+        <li>
+          <a
+            href={profile.resume.path}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="CV, PDF in English (opens in a new tab)"
+          >
+            <span>CV</span>
+            PDF, English <ArrowUpRight size={14} aria-hidden="true" />
+          </a>
+        </li>
+      )}
+    </ul>
+  );
+}
 
+export function ContactCTA({
+  title = 'Looking for a PFE intern from January 2027?',
+  children,
+}: ContactCTAProps) {
   return (
     <section
       id="contact"
-      className="contact-panel"
+      className="contact-band"
       aria-labelledby="contact-title"
     >
-      <div className="contact-copy">
-        <p className="eyebrow">
-          <span aria-hidden="true" />
-          LET’S CONNECT
-        </p>
-        <Heading id="contact-title">Contact</Heading>
-        {children}
-      </div>
-      <div className="links">
-        {profile.email && (
-          <a className="contact-link" href={`mailto:${profile.email}`}>
-            <Mail size={20} aria-hidden="true" />
-            <span>
-              <small>EMAIL</small>
-              {profile.email}
-            </span>
-            <ArrowUpRight size={18} aria-hidden="true" />
-          </a>
-        )}
-        <a className="contact-link" href={`tel:${profile.phone.number}`}>
-          <Phone size={20} aria-hidden="true" />
-          <span>
-            <small>PHONE</small>
-            {profile.phone.display}
-          </span>
-          <ArrowUpRight size={18} aria-hidden="true" />
-        </a>
-        {profile.linkedIn && (
-          <a className="contact-link" href={profile.linkedIn}>
-            <LinkedInIcon size={20} />
-            <span>
-              <small>LINKEDIN</small>
-              khalid-karroum
-            </span>
-            <ArrowUpRight size={18} aria-hidden="true" />
-          </a>
-        )}
-        <a className="contact-link" href={profile.github}>
-          <GithubIcon size={22} />
-          <span>
-            <small>GITHUB</small>
-            {profile.github.split('/').pop()}
-          </span>
-          <ArrowUpRight size={18} aria-hidden="true" />
-        </a>
-        <ResumeLink />
-      </div>
+      <h2 id="contact-title">{title}</h2>
+      {children}
+      <a className="contact-email" href={`mailto:${profile.email}`}>
+        {profile.email}
+      </a>
+      <ContactLinks />
     </section>
   );
 }

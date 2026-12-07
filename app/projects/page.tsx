@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
-import { BackToHome } from '@/components/portfolio/BackToHome';
-import { ProjectCard } from '@/components/portfolio/ProjectCard';
+import { ProjectIndex } from '@/components/portfolio/ProjectCard';
 import { projects } from '@/data/projects';
 
 export const metadata: Metadata = {
@@ -12,21 +11,15 @@ export const metadata: Metadata = {
 export default function ProjectsPage() {
   return (
     <main id="main-content" className="inner-page" tabIndex={-1}>
-      <BackToHome />
-      <div className="page-heading">
-        <p className="eyebrow">
-          <span aria-hidden="true" />
-          THE PORTFOLIO
+      <header className="page-heading">
+        <h1>Projects</h1>
+        <p>
+          {projects.length} projects in machine learning, data analysis and
+          backend development. Each case study covers the problem, the approach,
+          what the results do and don’t show, and what I would do next.
         </p>
-        <h1>
-          Projects<span className="heading-dot">.</span>
-        </h1>
-      </div>
-      <div className="project-list">
-        {projects.map((project) => (
-          <ProjectCard key={project.slug} project={project} headingLevel={2} />
-        ))}
-      </div>
+      </header>
+      <ProjectIndex projects={projects} headingLevel={2} />
     </main>
   );
 }
