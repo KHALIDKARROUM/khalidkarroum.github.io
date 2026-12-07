@@ -3,30 +3,37 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { profile } from '@/data/profile';
 import { ThemeToggle } from './ThemeToggle';
 
 const navigation = [
-  { label: 'About', href: '/about' },
   { label: 'Projects', href: '/projects' },
   { label: 'Skills', href: '/skills' },
+  { label: 'About', href: '/about' },
+  { label: 'Contact', href: '/contact' },
 ];
 
 export function SiteHeader() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const close = () => setMenuOpen(false);
 
   return (
     <header className="site-header">
       <div className="header-inner">
         <Link
           href="/"
-          className="site-name"
-          aria-label={`${profile.name} — home`}
-          onClick={() => setMenuOpen(false)}
+          className="wordmark"
+          aria-label={`${profile.name}, home`}
+          onClick={close}
         >
-          KHALID<span className="brand-dot">.</span>K
+          <span className="wordmark-mark" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+          </span>
+          {profile.name}
         </Link>
         <nav
           id="site-navigation"
@@ -40,30 +47,14 @@ export function SiteHeader() {
               aria-current={
                 pathname?.startsWith(item.href) ? 'page' : undefined
               }
-              onClick={() => setMenuOpen(false)}
+              onClick={close}
             >
               {item.label}
             </Link>
           ))}
-          <a href={profile.github} onClick={() => setMenuOpen(false)}>
-            GitHub <ArrowUpRight size={13} aria-hidden="true" />
-          </a>
-          <Link
-            className="mobile-contact"
-            href="/contact"
-            onClick={() => setMenuOpen(false)}
-          >
-            Contact
-          </Link>
         </nav>
         <div className="header-actions">
           <ThemeToggle />
-          <Link
-            href="/contact"
-            className="button button-primary header-contact"
-          >
-            Let’s connect <ArrowUpRight size={15} aria-hidden="true" />
-          </Link>
           <button
             className="icon-button menu-toggle"
             type="button"
@@ -72,7 +63,7 @@ export function SiteHeader() {
             aria-controls="site-navigation"
             onClick={() => setMenuOpen(!menuOpen)}
           >
-            {menuOpen ? <X size={20} /> : <Menu size={20} />}
+            {menuOpen ? <X size={19} /> : <Menu size={19} />}
           </button>
         </div>
       </div>
