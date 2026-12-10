@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { ProjectGrid } from '@/components/portfolio/ProjectCard';
+import { BackToHome } from '@/components/portfolio/BackToHome';
+import { ProjectCard } from '@/components/portfolio/ProjectCard';
 import { projects } from '@/data/projects';
 
 export const metadata: Metadata = {
@@ -11,15 +12,21 @@ export const metadata: Metadata = {
 export default function ProjectsPage() {
   return (
     <main id="main-content" className="inner-page" tabIndex={-1}>
-      <header className="page-heading">
-        <h1>Projects</h1>
-        <p>
-          {projects.length} projects in machine learning, data analysis and
-          backend development, including my completed internship project. Open a
-          project to see the problem, my approach and the results.
+      <BackToHome />
+      <div className="page-heading">
+        <p className="eyebrow">
+          <span aria-hidden="true" />
+          THE PORTFOLIO
         </p>
-      </header>
-      <ProjectGrid projects={projects} headingLevel={2} />
+        <h1>
+          Projects<span className="heading-dot">.</span>
+        </h1>
+      </div>
+      <div className="project-list">
+        {projects.map((project) => (
+          <ProjectCard key={project.slug} project={project} headingLevel={2} />
+        ))}
+      </div>
     </main>
   );
 }

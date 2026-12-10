@@ -11,6 +11,7 @@ export function ProjectArtwork({ slug }: ProjectArtworkProps) {
           height={712}
           loading="lazy"
         />
+        <span className="artwork-label">energy / market monitoring</span>
       </div>
     );
   }
@@ -123,6 +124,17 @@ export function ProjectArtwork({ slug }: ProjectArtworkProps) {
           </>
         )}
       </svg>
+      <span className="artwork-label">
+        {slug === 'aegis-credit'
+          ? 'risk / modeling'
+          : slug === 'netguard'
+            ? 'network / anomalies'
+            : slug === 'telco-churn'
+              ? 'customer / classification'
+              : slug === 'diabetes-prediction'
+                ? 'data / exploration'
+                : 'product / marketplace'}
+      </span>
     </div>
   );
 }

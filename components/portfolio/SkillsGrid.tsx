@@ -1,94 +1,84 @@
 import Link from 'next/link';
 import { skillEvidence, skillGroups, skillLogos } from '@/data/skills';
 import { getProject } from '@/data/projects';
+import {
+  BarChart3,
+  BrainCircuit,
+  Code2,
+  Database,
+  GitBranch,
+  Search,
+} from 'lucide-react';
 
-function evidenceFor(item: string) {
-  const evidence = skillEvidence[item];
-  const project = evidence ? getProject(evidence.project) : undefined;
-  if (!evidence || !project) return undefined;
-  return {
-    project,
-    href: `/projects/${project.slug}${evidence.section ? '#' + evidence.section : ''}`,
-  };
-}
+const icons = [BrainCircuit, Search, BarChart3, Database, Code2, GitBranch];
 
-function SkillName({ item }: { item: string }) {
-  const logo = skillLogos[item];
-  return (
-    <span className="skill-name">
-      {logo && (
-        <span className="skill-logo" aria-hidden="true">
-          <img src={logo} alt="" width={16} height={16} />
-        </span>
-      )}
-      {item}
-    </span>
-  );
-}
-
-/** Home page form: every skill grouped by area, with tool logos. */
-export function SkillsSummary() {
-  return (
-    <div className="skill-cards">
-      {skillGroups.map((group) => (
-        <section className="skill-card" key={group.title}>
-          <h3>{group.title}</h3>
-          <ul className="skill-chips">
-            {group.items.map((item) => (
-              <li key={item}>
-                <SkillName item={item} />
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
-    </div>
-  );
-}
-
-/** Full form for the skills page: each skill next to the project that shows it. */
 export function SkillsGrid() {
   return (
-    <div className="skills-tables">
-      {skillGroups.map((group, index) => (
-        <section
-          className="skill-group"
-          key={group.title}
-          aria-labelledby={`skill-group-${index}`}
-        >
-          <h2 id={`skill-group-${index}`}>{group.title}</h2>
-          <p>{group.description}</p>
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">Skill</th>
-                <th scope="col">Shown in</th>
-              </tr>
-            </thead>
-            <tbody>
-              {group.items.map((item) => {
-                const evidence = evidenceFor(item);
-                return (
-                  <tr key={item}>
-                    <th scope="row">
-                      <SkillName item={item} />
-                    </th>
-                    <td>
-                      {evidence ? (
-                        <Link href={evidence.href}>
-                          {evidence.project.title}
+    <dl className="skills-list">
+      {skillGroups.map((group, index) => {
+        const Icon = icons[index % icons.length];
+        const tools = group.items.filter((item) => skillLogos[item]);
+        const concepts = group.items.filter((item) => !skillLogos[item]);
+        return (
+          <div className="skill-card" key={group.title}>
+            <dt>
+              <span className="skill-icon">
+                <Icon size={21} aria-hidden="true" />
+              </span>
+              {group.title}
+            </dt>
+            <dd>
+              <p>{group.description}</p>
+              <ul className="skill-items">
+                {[...tools, ...concepts].map((item) => {
+                  const logo = skillLogos[item];
+                  const evidence = skillEvidence[item];
+                  const project = evidence
+                    ? getProject(evidence.project)
+                    : undefined;
+                  const label = logo ? (
+                    <span className="skill-tool-logo">
+                      <img
+                        src={logo}
+                        alt={item}
+                        width={56}
+                        height={32}
+                        loading="lazy"
+                      />
+                    </span>
+                  ) : (
+                    item
+                  );
+                  return (
+                    <li
+                      key={item}
+                      className={logo ? 'skill-tool' : 'skill-concept'}
+                      title={logo ? item : undefined}
+                    >
+                      {!logo && <span aria-hidden="true" />}
+                      {project ? (
+                        <Link
+                          className="skill-evidence-link"
+                          href={`/projects/${project.slug}${evidence.section ? '#' + evidence.section : ''}`}
+                          aria-label={`${item} — see evidence in ${project.title}`}
+                        >
+                          {label}
+                          <small>{project.title} ↗</small>
                         </Link>
                       ) : (
-                        <span className="is-familiar">Familiarity</span>
+                        <span className="skill-familiarity">
+                          {label}
+                          <small>Familiarity</small>
+                        </span>
                       )}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </section>
-      ))}
-    </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </dd>
+          </div>
+        );
+      })}
+    </dl>
   );
 }

@@ -14,7 +14,7 @@ export function AvailabilityDetails() {
       </div>
       <div className="availability-roles">
         <dt>Target roles</dt>
-        <dd>{internship.targetRoles.join(', ')}</dd>
+        <dd>{internship.targetRoles.join(' · ')}</dd>
       </div>
       <div>
         <dt>Remote work</dt>
