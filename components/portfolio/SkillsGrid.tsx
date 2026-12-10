@@ -1,6 +1,4 @@
-import Link from 'next/link';
-import { skillEvidence, skillGroups, skillLogos } from '@/data/skills';
-import { getProject } from '@/data/projects';
+import { skillGroups, skillLogos } from '@/data/skills';
 import {
   BarChart3,
   BrainCircuit,
@@ -32,45 +30,25 @@ export function SkillsGrid() {
               <ul className="skill-items">
                 {[...tools, ...concepts].map((item) => {
                   const logo = skillLogos[item];
-                  const evidence = skillEvidence[item];
-                  const project = evidence
-                    ? getProject(evidence.project)
-                    : undefined;
-                  const label = logo ? (
-                    <span className="skill-tool-logo">
-                      <img
-                        src={logo}
-                        alt={item}
-                        width={56}
-                        height={32}
-                        loading="lazy"
-                      />
-                    </span>
-                  ) : (
-                    item
-                  );
-                  return (
-                    <li
-                      key={item}
-                      className={logo ? 'skill-tool' : 'skill-concept'}
-                      title={logo ? item : undefined}
-                    >
-                      {!logo && <span aria-hidden="true" />}
-                      {project ? (
-                        <Link
-                          className="skill-evidence-link"
-                          href={`/projects/${project.slug}${evidence.section ? '#' + evidence.section : ''}`}
-                          aria-label={`${item} — see evidence in ${project.title}`}
-                        >
-                          {label}
-                          <small>{project.title} ↗</small>
-                        </Link>
-                      ) : (
-                        <span className="skill-familiarity">
-                          {label}
-                          <small>Familiarity</small>
+                  return logo ? (
+                    <li key={item} className="skill-tool">
+                      <span className="skill-chip">
+                        <span className="skill-tool-logo">
+                          <img
+                            src={logo}
+                            alt=""
+                            width={56}
+                            height={32}
+                            loading="lazy"
+                          />
                         </span>
-                      )}
+                        <span className="skill-name">{item}</span>
+                      </span>
+                    </li>
+                  ) : (
+                    <li key={item} className="skill-concept">
+                      <span aria-hidden="true" />
+                      {item}
                     </li>
                   );
                 })}
