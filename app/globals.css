@@ -14,7 +14,9 @@
   --glow: rgba(94, 124, 229, 0.14);
   --header-background: rgba(8, 11, 16, 0.88);
   --card-accent: #819bff;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family:
+    'Inter', 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system,
+    Roboto, 'Helvetica Neue', Arial, sans-serif;
   font-synthesis: none;
   color: var(--text);
   background: var(--background);
@@ -426,7 +428,7 @@ svg {
   color: var(--subtle);
   margin-top: 37px;
   font:
-    9px/1.5 'Courier New',
+    9px/1.5 ui-monospace, 'Cascadia Code', 'SF Mono', Consolas,
     monospace;
   letter-spacing: 1.7px;
 }
@@ -454,7 +456,7 @@ svg {
   border-bottom: 1px solid var(--border);
   color: var(--subtle);
   font:
-    10px/1.5 'Courier New',
+    10px/1.5 ui-monospace, 'Cascadia Code', 'SF Mono', Consolas,
     monospace;
 }
 .window-dots {
@@ -579,7 +581,7 @@ svg {
   padding: 19px 24px 0 0;
   color: var(--green);
   font:
-    9px/1.5 'Courier New',
+    9px/1.5 ui-monospace, 'Cascadia Code', 'SF Mono', Consolas,
     monospace;
 }
 .pipeline-review > span:last-child {
@@ -607,7 +609,7 @@ svg {
 .pipeline-tools span {
   color: var(--muted);
   font:
-    10px/1.5 'Courier New',
+    10px/1.5 ui-monospace, 'Cascadia Code', 'SF Mono', Consolas,
     monospace;
 }
 .pipeline-tools span + span::before {
@@ -620,7 +622,7 @@ svg {
   border-top: 1px solid var(--border);
   background: color-mix(in srgb, var(--background) 40%, var(--surface));
   font:
-    9px/1.7 'Courier New',
+    9px/1.7 ui-monospace, 'Cascadia Code', 'SF Mono', Consolas,
     monospace;
   color: var(--subtle);
 }
@@ -648,7 +650,7 @@ svg {
   margin-top: 13px;
   color: var(--subtle);
   font:
-    10px/1.5 'Courier New',
+    10px/1.5 ui-monospace, 'Cascadia Code', 'SF Mono', Consolas,
     monospace;
 }
 
@@ -669,7 +671,7 @@ svg {
   gap: 10px;
   color: var(--accent);
   font:
-    10px/1.6 'Courier New',
+    10px/1.6 ui-monospace, 'Cascadia Code', 'SF Mono', Consolas,
     monospace;
   letter-spacing: 1.8px;
   text-transform: uppercase;
@@ -777,7 +779,7 @@ svg {
   border: 1px solid color-mix(in srgb, var(--card-accent) 22%, transparent);
   border-radius: 4px;
   font:
-    9px/1.5 'Courier New',
+    9px/1.5 ui-monospace, 'Cascadia Code', 'SF Mono', Consolas,
     monospace;
 }
 .chart-line {
@@ -841,7 +843,7 @@ svg {
   margin-bottom: 12px;
   color: var(--card-accent);
   font:
-    9px/1.6 'Courier New',
+    9px/1.6 ui-monospace, 'Cascadia Code', 'SF Mono', Consolas,
     monospace;
   letter-spacing: 1px;
   text-transform: uppercase;
@@ -873,7 +875,7 @@ svg {
   background: color-mix(in srgb, var(--surface-raised) 35%, transparent);
   color: var(--muted);
   font:
-    10px/1.6 'Courier New',
+    10px/1.6 ui-monospace, 'Cascadia Code', 'SF Mono', Consolas,
     monospace;
 }
 .tech-tags li + li {
@@ -1511,7 +1513,7 @@ svg {
 .contact-link small {
   color: var(--subtle);
   font:
-    8px/1.5 'Courier New',
+    8px/1.5 ui-monospace, 'Cascadia Code', 'SF Mono', Consolas,
     monospace;
   letter-spacing: 1.2px;
 }
@@ -1554,7 +1556,7 @@ svg {
 .footer-label {
   color: var(--subtle);
   font:
-    9px/1.5 'Courier New',
+    9px/1.5 ui-monospace, 'Cascadia Code', 'SF Mono', Consolas,
     monospace;
   letter-spacing: 1.5px;
   margin-bottom: 4px;
@@ -1659,7 +1661,7 @@ svg {
   left: 21px;
   color: var(--accent);
   font:
-    12px/1.7 'Courier New',
+    12px/1.7 ui-monospace, 'Cascadia Code', 'SF Mono', Consolas,
     monospace;
 }
 .contact-page {
@@ -1765,7 +1767,7 @@ svg {
   content: counter(workflow, decimal-leading-zero);
   color: var(--accent);
   margin-right: 10px;
-  font-family: 'Courier New', monospace;
+  font-family: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace;
 }
 .case-page section[aria-label='Project navigation'] a {
   color: var(--accent);
@@ -1856,7 +1858,7 @@ svg {
   gap: 9px;
   color: var(--subtle);
   font:
-    9px/1.6 'Courier New',
+    9px/1.6 ui-monospace, 'Cascadia Code', 'SF Mono', Consolas,
     monospace;
   letter-spacing: 1px;
 }
@@ -1929,13 +1931,13 @@ svg {
   color: var(--accent);
   background: var(--surface-raised);
   font:
-    17px/1 'Courier New',
+    17px/1 ui-monospace, 'Cascadia Code', 'SF Mono', Consolas,
     monospace;
 }
 .experience-type {
   color: var(--green);
   font:
-    9px/1.5 'Courier New',
+    9px/1.5 ui-monospace, 'Cascadia Code', 'SF Mono', Consolas,
     monospace;
   letter-spacing: 1px;
   text-transform: uppercase;
@@ -1956,7 +1958,7 @@ svg {
   border-radius: 6px;
   color: var(--accent);
   font:
-    10px/1.5 'Courier New',
+    10px/1.5 ui-monospace, 'Cascadia Code', 'SF Mono', Consolas,
     monospace;
   white-space: nowrap;
 }
@@ -2042,7 +2044,7 @@ svg {
   gap: 9px;
   margin-bottom: 13px;
   font:
-    10px/1.5 'Courier New',
+    10px/1.5 ui-monospace, 'Cascadia Code', 'SF Mono', Consolas,
     monospace;
   color: var(--subtle);
 }
@@ -2105,7 +2107,7 @@ svg {
   border-radius: 9px;
   color: var(--muted);
   font:
-    13px/1 'Courier New',
+    13px/1 ui-monospace, 'Cascadia Code', 'SF Mono', Consolas,
     monospace;
 }
 .language-card h3 {
@@ -2265,7 +2267,7 @@ svg {
 .social-card-bottom > span:first-child {
   color: var(--muted);
   font:
-    11px/1.5 'Courier New',
+    11px/1.5 ui-monospace, 'Cascadia Code', 'SF Mono', Consolas,
     monospace;
 }
 .social-card-bottom > span:last-child {
@@ -2977,5 +2979,271 @@ svg {
   .home-page > .contact-panel {
     margin-top: 30px;
     padding-top: 25px;
+  }
+}
+
+/* ---------- Aesthetic polish layer (visual only, no layout changes) ---------- */
+@media screen {
+  body {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    background:
+      radial-gradient(
+        900px 520px at 85% -8%,
+        color-mix(in srgb, var(--accent) 9%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        700px 480px at -5% 40%,
+        color-mix(in srgb, var(--green) 4%, transparent),
+        transparent 70%
+      ),
+      var(--background);
+    background-attachment: fixed;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--accent) 35%, transparent);
+  }
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--accent) 35%, var(--border))
+      transparent;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Header: soft gradient hairline instead of a flat border */
+  .site-header {
+    border-bottom-color: transparent;
+    box-shadow: 0 1px 0 color-mix(in srgb, var(--border) 80%, transparent);
+    background-image: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--accent) 45%, transparent) 50%,
+      transparent
+    );
+    background-size: 100% 1px;
+    background-repeat: no-repeat;
+    background-position: bottom;
+    background-color: var(--header-background);
+  }
+  .site-nav a {
+    border-radius: 9px;
+  }
+
+  /* Buttons */
+  .button {
+    border-radius: 10px;
+    letter-spacing: 0.01em;
+  }
+  .button-primary {
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--accent-solid) 100%, #fff 14%),
+      var(--accent-solid) 55%,
+      color-mix(in srgb, var(--accent-solid) 100%, #000 18%)
+    );
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.18) inset,
+      0 8px 28px color-mix(in srgb, var(--accent-solid) 30%, transparent);
+  }
+  .button-primary:hover {
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.22) inset,
+      0 12px 34px color-mix(in srgb, var(--accent-solid) 45%, transparent);
+  }
+  .button-secondary:hover {
+    transform: translateY(-2px);
+  }
+  .icon-button {
+    border-radius: 10px;
+  }
+  .icon-button:hover {
+    transform: translateY(-1px);
+  }
+
+  /* Cards: layered depth, inner highlight, softer shadow */
+  .project-card,
+  .skill-card,
+  .experience-card,
+  .language-card,
+  .social-card,
+  .metric-card,
+  .about-profile-card,
+  .contact-identity-card {
+    border-radius: 16px;
+    background:
+      linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--text) 3.5%, transparent),
+        transparent 45%
+      ),
+      var(--surface);
+    box-shadow:
+      0 1px 0 color-mix(in srgb, var(--text) 5%, transparent) inset,
+      0 10px 30px -14px rgba(0, 0, 0, 0.35);
+    transition:
+      border-color 240ms ease,
+      transform 240ms ease,
+      box-shadow 240ms ease;
+  }
+  .skill-card:hover,
+  .experience-card:hover,
+  .social-card:hover,
+  .language-card:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+    box-shadow:
+      0 1px 0 color-mix(in srgb, var(--text) 6%, transparent) inset,
+      0 18px 40px -16px color-mix(in srgb, var(--accent) 28%, rgba(0, 0, 0, 0.5));
+  }
+  .project-card:hover {
+    box-shadow:
+      0 1px 0 color-mix(in srgb, var(--text) 6%, transparent) inset,
+      0 22px 48px -18px color-mix(in srgb, var(--accent) 32%, rgba(0, 0, 0, 0.5));
+  }
+  .pipeline-panel {
+    border-radius: 18px;
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--accent) 8%, transparent),
+      0 30px 80px -20px color-mix(in srgb, var(--accent) 22%, rgba(0, 0, 0, 0.55));
+  }
+  .contact-panel {
+    border-radius: 20px;
+    box-shadow:
+      0 1px 0 color-mix(in srgb, var(--text) 5%, transparent) inset,
+      0 30px 70px -30px color-mix(in srgb, var(--accent) 25%, rgba(0, 0, 0, 0.5));
+  }
+  .contact-link {
+    border-radius: 12px;
+  }
+  .contact-link:hover {
+    transform: translateX(3px);
+    background: var(--surface-raised);
+  }
+
+  /* Skills: tactile logo tiles */
+  .skill-icon {
+    border-radius: 11px;
+    box-shadow: 0 0 22px color-mix(in srgb, var(--accent) 16%, transparent);
+  }
+  .skill-chip {
+    border-radius: 12px;
+    transition:
+      border-color 220ms ease,
+      transform 220ms ease,
+      background 220ms ease,
+      box-shadow 220ms ease;
+  }
+  .skill-tool:hover .skill-chip {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+    background: color-mix(in srgb, var(--accent) 6%, var(--surface-raised));
+    box-shadow: 0 12px 24px -12px color-mix(in srgb, var(--accent) 45%, #000);
+  }
+  .skill-tool-logo {
+    border-radius: 10px;
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.6) inset,
+      0 4px 12px -6px rgba(0, 0, 0, 0.5);
+  }
+  .skill-name {
+    font-weight: 500;
+    letter-spacing: 0.01em;
+  }
+  .skill-concept {
+    transition: color 200ms ease;
+  }
+  .skill-concept:hover {
+    color: var(--text);
+  }
+
+  /* Headings & small details */
+  .eyebrow > span {
+    width: 24px;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+  }
+  .section-header-row > .text-link,
+  .text-link {
+    transition:
+      color 200ms ease,
+      gap 200ms ease;
+  }
+  .text-link:hover {
+    color: var(--accent);
+    gap: 12px;
+  }
+  .tech-tags li {
+    border-radius: 999px;
+  }
+  .availability-badge {
+    box-shadow: 0 0 24px color-mix(in srgb, var(--green) 10%, transparent);
+  }
+  .site-footer {
+    border-top-color: transparent;
+    background-image: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--accent) 30%, var(--border)) 50%,
+      transparent
+    );
+    background-size: 100% 1px;
+    background-repeat: no-repeat;
+    background-position: top;
+  }
+}
+
+/* Gentle entrance motion (disabled for reduced-motion users) */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @keyframes polish-rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .hero-copy > *,
+  .pipeline-wrap,
+  .page-heading,
+  .about-hero > * {
+    animation: polish-rise 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .hero-copy > :nth-child(2) {
+    animation-delay: 70ms;
+  }
+  .hero-copy > :nth-child(3) {
+    animation-delay: 140ms;
+  }
+  .hero-copy > :nth-child(4) {
+    animation-delay: 210ms;
+  }
+  .hero-copy > :nth-child(5) {
+    animation-delay: 280ms;
+  }
+  .pipeline-wrap {
+    animation-delay: 200ms;
+  }
+  /* Reveal sections as they scroll into view (progressive enhancement) */
+  @supports (animation-timeline: view()) {
+    main > section:not(.hero),
+    .skill-card,
+    .project-card,
+    .experience-card,
+    .social-card {
+      animation: polish-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
   }
 }
