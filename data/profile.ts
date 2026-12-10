@@ -6,7 +6,6 @@ export const profile = {
   internship: {
     startDate: 'January 2027',
     duration: '6 months',
-    durationLabel: '6-month',
     targetRoles: [
       'Data Science',
       'Machine Learning',

@@ -2,21 +2,13 @@ import type { Metadata } from 'next';
 import { Footer } from '@/components/portfolio/Footer';
 import { SiteHeader } from '@/components/portfolio/SiteHeader';
 import { profile } from '@/data/profile';
-import '@fontsource-variable/schibsted-grotesk/wght.css';
-import '@fontsource/ibm-plex-mono/400.css';
 import './globals.css';
 
 const siteUrl = new URL(profile.siteUrl ?? 'http://localhost:3000');
 
-const themeScript = `(function () {
-  var theme = 'light';
-  try {
-    var stored = localStorage.getItem('portfolio-theme');
-    if (stored === 'light' || stored === 'dark') theme = stored;
-    else if (window.matchMedia('(prefers-color-scheme: dark)').matches) theme = 'dark';
-  } catch (e) {}
-  document.documentElement.dataset.theme = theme;
-})();`;
+const themeScript = `try {
+  document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') === 'light' ? 'light' : 'dark';
+} catch {}`;
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
@@ -53,7 +45,6 @@ export const metadata: Metadata = {
       'Projects in machine learning, data analysis, and backend development by Khalid Karroum.',
   },
   robots: { index: true, follow: true },
-  icons: { icon: '/favicon.svg' },
 };
 
 const personSchema = {
@@ -80,10 +71,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-theme="light" suppressHydrationWarning>
+    <html lang="en" data-theme="dark" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <meta name="theme-color" content="#f4f6f9" />
       </head>
       <body>
         <a className="skip-link" href="#main-content">

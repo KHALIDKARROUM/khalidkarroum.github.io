@@ -3,37 +3,45 @@ import { education } from '@/data/education';
 
 export function EducationTimeline() {
   return (
-    <ol className="education-list" aria-label="Education, most recent first">
+    <ol
+      className="education-timeline"
+      aria-label="Education, most recent first"
+    >
       {education.map((item) => (
         <li
           className={
-            item.expected ? 'education-item is-current' : 'education-item'
+            item.expected ? 'timeline-entry is-current' : 'timeline-entry'
           }
           key={item.id}
         >
-          <span className="education-icon" aria-hidden="true">
-            <GraduationCap size={18} />
-          </span>
-          <div className="education-content">
-            <div className="education-head">
-              <h3>{item.degree}</h3>
+          <div className="timeline-marker">
+            <GraduationCap size={18} aria-hidden="true" />
+          </div>
+          <div className="timeline-content">
+            <div className="timeline-meta">
               {item.startYear && (
-                <p className="education-years">
-                  {item.startYear}–{item.endYear}
-                  {item.expected && (
-                    <span className="badge badge-green">In progress</span>
-                  )}
-                </p>
+                <span>
+                  {item.startYear} — {item.endYear}
+                  {item.expected && ' (expected)'}
+                </span>
+              )}
+              {item.expected && (
+                <span className="current-study">
+                  <span className="status-dot" aria-hidden="true" />
+                  In progress
+                </span>
               )}
             </div>
+            <h3>{item.degree}</h3>
             <p className="education-field">{item.field}</p>
             {item.institution && (
               <p className="education-institution">
-                {item.institution}, {item.location}
+                {item.institution}
+                <span>{item.location}</span>
               </p>
             )}
             {item.coursework.length > 0 && (
-              <ul className="tech-tags plain-tags" aria-label="Coursework">
+              <ul className="tech-tags" aria-label="Coursework">
                 {item.coursework.map((course) => (
                   <li key={course}>{course}</li>
                 ))}

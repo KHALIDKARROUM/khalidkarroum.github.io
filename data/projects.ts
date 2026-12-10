@@ -83,7 +83,7 @@ export const projects: Project[] = [
         id: 'contribution',
         title: 'My contribution',
         summary:
-          'As an intern, I developed the data-collection, analysis, and application workflow for Price Monitor.',
+          'As a Python Developer & Data Analyst Intern, I developed the data-collection, analysis, and application workflow for Price Monitor.',
         bullets: [
           'Connected source adapters, SQL persistence, input validation, and duplicate handling to maintain a traceable price history.',
           'Built historical exploration, lagged and rolling features, chronological model comparison, and saved research outputs.',

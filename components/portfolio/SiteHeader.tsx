@@ -1,37 +1,32 @@
 'use client';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useState } from 'react';
-import { Download, Menu, X } from 'lucide-react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { profile } from '@/data/profile';
 import { ThemeToggle } from './ThemeToggle';
 
 const navigation = [
-  { label: 'About', href: '/#about' },
-  { label: 'Experience', href: '/#experience' },
-  { label: 'Projects', href: '/#projects' },
-  { label: 'Skills', href: '/#skills' },
-  { label: 'Education', href: '/#education' },
-  { label: 'Contact', href: '/#contact' },
+  { label: 'About', href: '/about' },
+  { label: 'Projects', href: '/projects' },
+  { label: 'Skills', href: '/skills' },
 ];
 
 export function SiteHeader() {
+  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
-  const close = () => setMenuOpen(false);
 
   return (
     <header className="site-header">
       <div className="header-inner">
         <Link
           href="/"
-          className="wordmark"
-          aria-label={`${profile.name}, home`}
-          onClick={close}
+          className="site-name"
+          aria-label={`${profile.name} — home`}
+          onClick={() => setMenuOpen(false)}
         >
-          <span className="avatar avatar-small" aria-hidden="true">
-            KK
-          </span>
-          {profile.name}
+          KHALID<span className="brand-dot">.</span>K
         </Link>
         <nav
           id="site-navigation"
@@ -39,23 +34,36 @@ export function SiteHeader() {
           aria-label="Main navigation"
         >
           {navigation.map((item) => (
-            <Link key={item.href} href={item.href} onClick={close}>
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={
+                pathname?.startsWith(item.href) ? 'page' : undefined
+              }
+              onClick={() => setMenuOpen(false)}
+            >
               {item.label}
             </Link>
           ))}
+          <a href={profile.github} onClick={() => setMenuOpen(false)}>
+            GitHub <ArrowUpRight size={13} aria-hidden="true" />
+          </a>
+          <Link
+            className="mobile-contact"
+            href="/contact"
+            onClick={() => setMenuOpen(false)}
+          >
+            Contact
+          </Link>
         </nav>
         <div className="header-actions">
           <ThemeToggle />
-          {profile.resume.available && (
-            <a
-              className="button button-primary header-cv"
-              href={profile.resume.path}
-              download="Khalid-Karroum-CV.pdf"
-            >
-              <Download size={16} aria-hidden="true" />
-              Download CV
-            </a>
-          )}
+          <Link
+            href="/contact"
+            className="button button-primary header-contact"
+          >
+            Let’s connect <ArrowUpRight size={15} aria-hidden="true" />
+          </Link>
           <button
             className="icon-button menu-toggle"
             type="button"
@@ -64,7 +72,7 @@ export function SiteHeader() {
             aria-controls="site-navigation"
             onClick={() => setMenuOpen(!menuOpen)}
           >
-            {menuOpen ? <X size={19} /> : <Menu size={19} />}
+            {menuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
       </div>

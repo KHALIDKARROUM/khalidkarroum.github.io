@@ -2,7 +2,7 @@ export const experience = [
   {
     id: 'price-monitor-internship',
     focus: 'Python Development & Data Analysis',
-    role: 'Intern',
+    role: 'Python Developer & Data Analyst Intern',
     type: 'Completed internship',
     project: 'Price Monitor',
     projectSlug: 'price-monitor',
