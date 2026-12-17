@@ -9,7 +9,7 @@ import { profile, socialAccounts } from '@/data/profile';
 export const metadata: Metadata = {
   title: 'Contact',
   description:
-    'Email or call Khalid Karroum, view his CV, and explore six-month PFE internship opportunities starting January 2027.',
+    'Email or call Khalid Karroum, view his CV, and explore six-month PFE internship opportunities starting February 2027.',
 };
 
 const socialIcons = { linkedin: LinkedInIcon, github: GithubIcon };

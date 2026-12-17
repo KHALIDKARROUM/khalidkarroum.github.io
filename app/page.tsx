@@ -22,7 +22,7 @@ export default function Home() {
           <span>Portfolio · Ed. 2026</span>
           <span>{profile.location}</span>
           <span className="hero-meta-status">
-            <i aria-hidden="true" /> Available Jan 2027 — 6-month PFE
+            <i aria-hidden="true" /> Available Feb 2027 — 6-month PFE
           </span>
         </div>
 

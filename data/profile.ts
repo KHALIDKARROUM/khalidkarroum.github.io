@@ -2,9 +2,9 @@ export const profile = {
   name: 'Khalid Karroum',
   role: 'Data Scientist & Machine Learning Engineer',
   location: 'Skhirate, Rabat, Morocco',
-  availability: 'Available January 2027 for a six-month PFE internship.',
+  availability: 'Available February 2027 for a six-month PFE internship.',
   internship: {
-    startDate: 'January 2027',
+    startDate: 'February 2027',
     duration: '6 months',
     targetRoles: [
       'Data Science',
