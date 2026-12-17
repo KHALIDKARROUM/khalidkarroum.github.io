@@ -1,5 +1,10 @@
 import Link from 'next/link';
-import { skillEvidence, skillGroups, skillLogos } from '@/data/skills';
+import {
+  logoFreeTools,
+  skillEvidence,
+  skillGroups,
+  skillLogos,
+} from '@/data/skills';
 
 type SkillsGridProps = { detailed?: boolean };
 
@@ -7,8 +12,10 @@ export function SkillsGrid({ detailed = false }: SkillsGridProps) {
   return (
     <div className={`toolkit${detailed ? ' is-detailed' : ''}`}>
       {skillGroups.map((group, index) => {
-        const tools = group.items.filter((item) => skillLogos[item]);
-        const concepts = group.items.filter((item) => !skillLogos[item]);
+        const isTool = (item: string) =>
+          Boolean(skillLogos[item]) || logoFreeTools.has(item);
+        const tools = group.items.filter(isTool);
+        const concepts = group.items.filter((item) => !isTool(item));
         return (
           <section className="toolkit-group" key={group.title}>
             <header>
@@ -23,7 +30,7 @@ export function SkillsGrid({ detailed = false }: SkillsGridProps) {
                 const evidence = skillEvidence[item];
                 const content = (
                   <>
-                    {detailed && (
+                    {detailed && skillLogos[item] && (
                       <img
                         src={skillLogos[item]}
                         alt=""
