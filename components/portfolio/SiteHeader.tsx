@@ -55,7 +55,7 @@ export function SiteHeader() {
         </nav>
         <div className="masthead-actions">
           <span className="masthead-status">
-            <i aria-hidden="true" /> Open to PFE · Jan 2027
+            <i aria-hidden="true" /> Open to PFE · Feb 2027
           </span>
           <ThemeToggle />
           <button
