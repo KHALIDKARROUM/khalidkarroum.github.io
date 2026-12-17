@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { BackToHome } from '@/components/portfolio/BackToHome';
 import { SkillsGrid } from '@/components/portfolio/SkillsGrid';
 
 export const metadata: Metadata = {
@@ -10,18 +9,20 @@ export const metadata: Metadata = {
 
 export default function SkillsPage() {
   return (
-    <main id="main-content" className="inner-page" tabIndex={-1}>
-      <BackToHome />
-      <div className="page-heading">
-        <p className="eyebrow">
-          <span aria-hidden="true" />
-          THE TOOLKIT
+    <main id="main-content" className="page" tabIndex={-1}>
+      <header className="page-head">
+        <p className="section-mark">
+          <span>§03</span> Toolkit
         </p>
         <h1>
-          Skills<span className="heading-dot">.</span>
+          Tools are cheap. <em>Knowing when to use them</em> isn’t.
         </h1>
-      </div>
-      <SkillsGrid />
+        <p className="page-lede">
+          Grouped by what they’re for. Items marked ↗ or underlined link to the exact
+          case-study section where they were used; the rest are familiarity.
+        </p>
+      </header>
+      <SkillsGrid detailed />
     </main>
   );
 }

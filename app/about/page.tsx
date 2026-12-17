@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, MapPin } from 'lucide-react';
-import { BackToHome } from '@/components/portfolio/BackToHome';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { EducationTimeline } from '@/components/portfolio/EducationTimeline';
 import { GithubIcon, LinkedInIcon } from '@/components/portfolio/BrandIcons';
 import { ResumeLink } from '@/components/portfolio/ResumeLink';
 import { education } from '@/data/education';
-import { languages, profile } from '@/data/profile';
+import { languages, profile, technicalInterests } from '@/data/profile';
 
 export const metadata: Metadata = {
   title: 'About',
@@ -15,152 +15,121 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <main
-      id="main-content"
-      className="inner-page about-page about-personal"
-      tabIndex={-1}
-    >
-      <BackToHome />
+    <main id="main-content" className="page about" tabIndex={-1}>
+      <header className="page-head about-head">
+        <p className="section-mark">
+          <span>§01</span> About
+        </p>
+        <h1>
+          Hi, I’m Khalid. <em>Curious about data, hands-on with ideas.</em>
+        </h1>
+      </header>
 
-      <header className="personal-introduction">
-        <div className="personal-introduction-copy">
-          <p className="eyebrow">A LITTLE ABOUT ME</p>
-          <h1>
-            Hi, I’m <span>Khalid.</span>
-          </h1>
-          <p className="personal-tagline">
-            Curious about data.
-            <br />
-            Hands-on with ideas.
-          </p>
-          <p className="personal-lead">
-            I work with data, machine learning, and software. What I enjoy is
+      <div className="about-grid">
+        <div className="about-prose">
+          <p className="dropcap">
+            Data, machine learning, and software are what I work with. What I enjoy is
             connecting the pieces: understanding a problem, testing an idea, and
             turning it into something useful.
           </p>
-          <nav className="personal-socials" aria-label="Find me online">
-            <a href={profile.github}>
-              <GithubIcon size={16} /> GitHub{' '}
-              <ArrowUpRight size={13} aria-hidden="true" />
-            </a>
-            <a href={profile.linkedIn}>
-              <LinkedInIcon size={16} /> LinkedIn{' '}
-              <ArrowUpRight size={13} aria-hidden="true" />
-            </a>
+          <p>
+            I’m drawn to problems where data helps make sense of something —
+            financial risk, unusual patterns in network traffic, what a changing
+            market is telling us. That’s what pulls me toward statistical
+            modeling, anomaly detection, and financial data science.
+          </p>
+          <p>
+            I also care about the software around a model: how it’s used,
+            tested, and kept reliable. Building helps me learn — wiring the
+            data, the model and the interface together surfaces details a
+            notebook on its own can miss.
+          </p>
+          <blockquote className="maxim">
+            Understand it. Test it. <em>Make it useful.</em>
+          </blockquote>
+          <p>
+            In practice that means starting with a simple baseline, testing my
+            assumptions, and being explicit about limitations. In one project
+            no fancier model cleared the bar to replace a last-known-price
+            baseline — so that’s what I reported.
+          </p>
+          <nav className="about-follow" aria-label="Explore my interests">
+            <Link className="inline-link" href="/projects/aegis-credit">
+              Financial data science <ArrowUpRight size={13} aria-hidden="true" />
+            </Link>
+            <Link className="inline-link" href="/projects/netguard">
+              Anomaly detection <ArrowUpRight size={13} aria-hidden="true" />
+            </Link>
+            <Link className="inline-link" href="/projects/price-monitor">
+              Forecasting <ArrowUpRight size={13} aria-hidden="true" />
+            </Link>
           </nav>
         </div>
 
-        <aside className="personal-now" aria-labelledby="personal-now-title">
-          <p className="eyebrow" id="personal-now-title">
-            <span className="personal-status" aria-hidden="true" /> ME, RIGHT
-            NOW
-          </p>
+        <aside className="about-card" aria-label="At a glance">
+          <p className="label">At a glance</p>
           <dl>
             <div>
               <dt>Based in</dt>
-              <dd>
-                <MapPin size={13} aria-hidden="true" /> {profile.location}
-              </dd>
+              <dd>{profile.location}</dd>
             </div>
             <div>
-              <dt>Learning</dt>
+              <dt>Studying</dt>
               <dd>
                 {education[0].degree}
                 <span>{education[0].field}</span>
               </dd>
             </div>
             <div>
-              <dt>Focus</dt>
-              <dd>
-                Data science &amp; machine learning
-                <span>Turning data into useful applications.</span>
-              </dd>
+              <dt>Interests</dt>
+              <dd>{technicalInterests.join(', ')}</dd>
             </div>
             <div>
               <dt>Languages</dt>
               <dd>
-                {languages
-                  .map((language) => `${language.name} · ${language.level}`)
-                  .join(' / ')}
+                {languages.map((language) => (
+                  <span key={language.code}>
+                    {language.name} — {language.level}
+                  </span>
+                ))}
               </dd>
             </div>
           </dl>
+          <div className="about-card-links">
+            <a href={profile.github}>
+              <GithubIcon size={15} /> GitHub
+            </a>
+            <a href={profile.linkedIn}>
+              <LinkedInIcon size={15} /> LinkedIn
+            </a>
+          </div>
         </aside>
-      </header>
+      </div>
 
-      <section className="personal-section" aria-labelledby="curiosity-title">
-        <h2 id="curiosity-title">
-          What keeps <br />
-          me curious.
-        </h2>
-        <div className="personal-section-body">
-          <p>
-            Problems where data helps make sense of something: understanding
-            financial risk, spotting unusual patterns, or working out what a
-            changing market is telling us.
+      <section className="chapter" aria-labelledby="education-title">
+        <div className="section-heading">
+          <p className="section-mark">
+            <span>§</span> Education
           </p>
-          <p>
-            That’s what draws me to statistical modeling, anomaly detection, and
-            financial data science. I also care about the software around a
-            model: how it’s used, tested, and kept reliable.
-          </p>
-          <nav
-            className="personal-interests"
-            aria-label="Explore my interests through my work"
-          >
-            <Link href="/projects/aegis-credit">
-              Financial data science{' '}
-              <ArrowUpRight size={13} aria-hidden="true" />
-            </Link>
-            <Link href="/projects/netguard">
-              Anomaly detection <ArrowUpRight size={13} aria-hidden="true" />
-            </Link>
-            <Link href="/skills">
-              Machine learning systems{' '}
-              <ArrowUpRight size={13} aria-hidden="true" />
-            </Link>
-          </nav>
+          <h2 id="education-title">
+            Mathematics first, <em>then data.</em>
+          </h2>
         </div>
+        <EducationTimeline />
       </section>
 
-      <section className="personal-section" aria-labelledby="mindset-title">
-        <h2 id="mindset-title">
-          How I like <br />
-          to work.
+      <section className="about-close" aria-labelledby="about-close-title">
+        <h2 id="about-close-title">
+          Have something in mind? <em>I’d like to hear it.</em>
         </h2>
-        <div className="personal-section-body">
-          <p>
-            I like understanding why a result works, where it falls short, and
-            whether it answers the original question. I start with a simple
-            baseline, test my assumptions, and make the limitations clear.
-          </p>
-          <p>
-            Building helps me learn. Connecting the data, the model, and the
-            interface makes me think about details that a notebook on its own
-            can miss.
-          </p>
-          <p className="personal-principle">
-            Understand it. Test it. Make it useful.
-          </p>
-        </div>
-      </section>
-
-      <section
-        className="personal-connect"
-        aria-labelledby="personal-connect-title"
-      >
-        <div>
-          <p className="eyebrow">LET’S CONNECT</p>
-          <h2 id="personal-connect-title">Have something in mind?</h2>
-          <p>
-            I’m open to conversations about data, machine learning, and things
-            worth building. I’m also looking for a six-month PFE internship
-            starting in {profile.internship.startDate}.
-          </p>
-        </div>
-        <div className="personal-connect-actions">
+        <p>
+          Open to conversations about data, machine learning and things worth
+          building — and looking for a six-month PFE internship starting{' '}
+          {profile.internship.startDate}.
+        </p>
+        <div className="hero-actions">
           <Link className="button button-primary" href="/contact">
-            Say hello <ArrowRight size={16} aria-hidden="true" />
+            Say hello <ArrowRight size={15} aria-hidden="true" />
           </Link>
           <ResumeLink />
         </div>

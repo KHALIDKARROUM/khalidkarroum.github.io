@@ -1,149 +1,149 @@
 import Link from 'next/link';
-import {
-  ArrowDown,
-  ArrowRight,
-  ArrowUpRight,
-  Mail,
-  MapPin,
-} from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { ContactCTA } from '@/components/portfolio/ContactCTA';
-import { GithubIcon } from '@/components/portfolio/BrandIcons';
-import { PipelineVisual } from '@/components/portfolio/PipelineVisual';
 import { ProjectCard } from '@/components/portfolio/ProjectCard';
 import { ResumeLink } from '@/components/portfolio/ResumeLink';
 import { SectionHeading } from '@/components/portfolio/SectionHeading';
 import { SkillsGrid } from '@/components/portfolio/SkillsGrid';
+import { ThresholdFigure } from '@/components/portfolio/ThresholdFigure';
+import { education } from '@/data/education';
+import { experience } from '@/data/experience';
 import { projects } from '@/data/projects';
 import { profile } from '@/data/profile';
 
 export default function Home() {
-  const [primaryRole, secondaryRole] = profile.role.split(' & ');
+  const current = education[0];
+  const internship = experience[0];
 
   return (
-    <main id="main-content" className="home-page" tabIndex={-1}>
+    <main id="main-content" className="home" tabIndex={-1}>
       <section className="hero" aria-labelledby="hero-title">
-        <div className="hero-copy">
-          <Link className="availability-badge" href="/contact">
-            <span className="status-dot" aria-hidden="true" />
-            {profile.availability}
-          </Link>
-          <div className="hero-identity">
-            <span className="monogram" aria-hidden="true">
-              KK
-              <span />
-            </span>
-            <div>
-              <p>{profile.name}</p>
-              <span>
-                <MapPin size={12} aria-hidden="true" />
-                {profile.location}
+        <div className="hero-meta">
+          <span>Portfolio · Ed. 2026</span>
+          <span>{profile.location}</span>
+          <span className="hero-meta-status">
+            <i aria-hidden="true" /> Available Jan 2027 — 6-month PFE
+          </span>
+        </div>
+
+        <div className="hero-grid">
+          <div className="hero-copy">
+            <h1 id="hero-title">
+              <span className="hero-name">Khalid Karroum</span>
+              <span className="hero-line">
+                trains models, <em>questions them</em>, and builds the software
+                they live in.
               </span>
+            </h1>
+            <p className="hero-lede">
+              Data scientist &amp; machine-learning engineer, currently in a
+              Master’s in {current.field.toLowerCase()} at{' '}
+              {current.institution}. Credit risk, anomaly detection, forecasting
+              — evaluated honestly, shipped as working applications.
+            </p>
+            <div className="hero-actions">
+              <Link className="button button-primary" href="#work">
+                Read the work <ArrowDown size={15} aria-hidden="true" />
+              </Link>
+              <ResumeLink />
+              <a className="button button-ghost" href={profile.github}>
+                GitHub <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
             </div>
           </div>
-          <h1 id="hero-title">
-            {primaryRole}
-            {secondaryRole && (
-              <>
-                {' '}
-                <span className="hero-ampersand">&</span>
-                <span className="gradient-text">{secondaryRole}.</span>
-              </>
-            )}
-          </h1>
-          <p className="hero-description">{profile.positioning}</p>
-          <div className="hero-actions">
-            <Link className="button button-primary" href="#projects">
-              View my projects <ArrowRight size={17} aria-hidden="true" />
-            </Link>
-            <ResumeLink />
-            <a
-              className="button button-secondary"
-              href={`mailto:${profile.email}`}
-            >
-              <Mail size={16} aria-hidden="true" /> Email me
-            </a>
-            <a className="button button-secondary" href={profile.github}>
-              <GithubIcon size={17} />
-              GitHub <ArrowUpRight size={14} aria-hidden="true" />
-            </a>
+          <ThresholdFigure />
+        </div>
+
+        <dl className="hero-facts">
+          <div>
+            <dt>Projects documented</dt>
+            <dd>{String(projects.length).padStart(2, '0')}</dd>
           </div>
-          <a className="scroll-cue" href="#about">
-            <ArrowDown size={13} aria-hidden="true" />
-            SCROLL TO EXPLORE
-          </a>
-        </div>
-        <PipelineVisual />
+          <div>
+            <dt>Last role</dt>
+            <dd className="small">{internship.role}</dd>
+          </div>
+          <div>
+            <dt>Studying</dt>
+            <dd className="small">
+              {current.degree}, {current.startYear}–{current.endYear}
+            </dd>
+          </div>
+          <div>
+            <dt>Languages</dt>
+            <dd className="small">Arabic · French · English</dd>
+          </div>
+        </dl>
       </section>
-      <section
-        id="about"
-        className="home-section about-personal-preview"
-        aria-labelledby="about-title"
-      >
-        <div className="personal-preview-heading">
-          <p className="eyebrow">A LITTLE ABOUT ME</p>
-          <h2 id="about-title">
-            Curious about data.
-            <br />
-            <span>Hands-on with ideas.</span>
-          </h2>
-          <p className="personal-preview-location">
-            <MapPin size={13} aria-hidden="true" /> {profile.location}
-          </p>
-        </div>
-        <div className="personal-preview-copy">
-          <p>
-            I’m {profile.name}. I work with data, machine learning, and
-            software. What I enjoy is connecting the pieces: understanding a
-            problem, testing an idea, and turning it into something useful.
+
+      <section id="about" className="chapter about-teaser" aria-labelledby="about-title">
+        <SectionHeading
+          number="01"
+          label="About"
+          id="about-title"
+          title={
+            <>
+              Curious about data. <em>Hands-on</em> with ideas.
+            </>
+          }
+        />
+        <div className="about-teaser-body">
+          <p className="dropcap">
+            Data, machine learning and software are what I work with — and
+            what I enjoy most is connecting the pieces: understanding a problem,
+            testing an idea against a plain baseline, and turning what survives
+            into something people can actually use.
           </p>
           <p>
             I’m drawn to financial data science, unusual patterns, and the
-            challenge of making a model work as part of a real application.
-            Building is how I put those interests into practice.
+            unglamorous parts that make a model trustworthy — calibration,
+            thresholds, monitoring, and saying clearly what a result does{' '}
+            <em>not</em> show.
           </p>
-          <Link className="text-link" href="/about">
-            More about me <ArrowRight size={16} aria-hidden="true" />
+          <Link className="inline-link" href="/about">
+            More about me <ArrowRight size={14} aria-hidden="true" />
           </Link>
         </div>
       </section>
-      <section
-        id="skills"
-        className="home-section"
-        aria-labelledby="skills-title"
-      >
-        <div className="section-header-row">
+
+      <section id="work" className="chapter" aria-labelledby="work-title">
+        <div className="chapter-head">
           <SectionHeading
-            label="THE TOOLKIT"
-            title="Skills"
-            id="skills-title"
+            number="02"
+            label="Selected work"
+            id="work-title"
+            title="Case studies"
           />
-          <Link className="text-link" href="/skills">
-            Explore my skills <ArrowUpRight size={16} aria-hidden="true" />
+          <Link className="inline-link" href="/projects">
+            Full index <ArrowUpRight size={14} aria-hidden="true" />
+          </Link>
+        </div>
+        <div className="work-list">
+          {projects.map((project, index) => (
+            <ProjectCard key={project.slug} project={project} index={index} />
+          ))}
+        </div>
+      </section>
+
+      <section id="skills" className="chapter" aria-labelledby="skills-title">
+        <div className="chapter-head">
+          <SectionHeading
+            number="03"
+            label="Toolkit"
+            id="skills-title"
+            title="What I reach for"
+          >
+            <p className="section-note">
+              Items marked ↗ (or underlined) link to the project where they were used.
+            </p>
+          </SectionHeading>
+          <Link className="inline-link" href="/skills">
+            Toolkit page <ArrowUpRight size={14} aria-hidden="true" />
           </Link>
         </div>
         <SkillsGrid />
       </section>
-      <section
-        id="projects"
-        className="home-section"
-        aria-labelledby="projects-title"
-      >
-        <div className="section-header-row">
-          <SectionHeading
-            label="SELECTED WORK"
-            title="Projects"
-            id="projects-title"
-          />
-          <Link className="text-link" href="/projects">
-            All projects <ArrowUpRight size={16} aria-hidden="true" />
-          </Link>
-        </div>
-        <div className="project-list">
-          {projects.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
-          ))}
-        </div>
-      </section>
+
       <ContactCTA>
         <p>{profile.availability}</p>
       </ContactCTA>

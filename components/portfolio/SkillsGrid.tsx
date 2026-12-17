@@ -1,62 +1,81 @@
-import { skillGroups, skillLogos } from '@/data/skills';
-import {
-  BarChart3,
-  BrainCircuit,
-  Code2,
-  Database,
-  GitBranch,
-  Search,
-} from 'lucide-react';
+import Link from 'next/link';
+import { skillEvidence, skillGroups, skillLogos } from '@/data/skills';
 
-const icons = [BrainCircuit, Search, BarChart3, Database, Code2, GitBranch];
+type SkillsGridProps = { detailed?: boolean };
 
-export function SkillsGrid() {
+export function SkillsGrid({ detailed = false }: SkillsGridProps) {
   return (
-    <dl className="skills-list">
+    <div className={`toolkit${detailed ? ' is-detailed' : ''}`}>
       {skillGroups.map((group, index) => {
-        const Icon = icons[index % icons.length];
         const tools = group.items.filter((item) => skillLogos[item]);
         const concepts = group.items.filter((item) => !skillLogos[item]);
         return (
-          <div className="skill-card" key={group.title}>
-            <dt>
-              <span className="skill-icon">
-                <Icon size={21} aria-hidden="true" />
+          <section className="toolkit-group" key={group.title}>
+            <header>
+              <span className="toolkit-num">
+                {String(index + 1).padStart(2, '0')}
               </span>
-              {group.title}
-            </dt>
-            <dd>
-              <p>{group.description}</p>
-              <ul className="skill-items">
-                {[...tools, ...concepts].map((item) => {
-                  const logo = skillLogos[item];
-                  return logo ? (
-                    <li key={item} className="skill-tool">
-                      <span className="skill-chip">
-                        <span className="skill-tool-logo">
-                          <img
-                            src={logo}
-                            alt=""
-                            width={56}
-                            height={32}
-                            loading="lazy"
-                          />
-                        </span>
-                        <span className="skill-name">{item}</span>
-                      </span>
-                    </li>
-                  ) : (
-                    <li key={item} className="skill-concept">
-                      <span aria-hidden="true" />
-                      {item}
-                    </li>
-                  );
-                })}
-              </ul>
-            </dd>
-          </div>
+              <h3>{group.title}</h3>
+            </header>
+            <p className="toolkit-desc">{group.description}</p>
+            <ul className="toolkit-tools" aria-label={`${group.title} tools`}>
+              {tools.map((item) => {
+                const evidence = skillEvidence[item];
+                const content = (
+                  <>
+                    {detailed && (
+                      <img
+                        src={skillLogos[item]}
+                        alt=""
+                        width={16}
+                        height={16}
+                        loading="lazy"
+                      />
+                    )}
+                    {item}
+                  </>
+                );
+                return (
+                  <li key={item}>
+                    {evidence ? (
+                      <Link
+                        href={`/projects/${evidence.project}${evidence.section ? `#${evidence.section}` : ''}`}
+                        title="See it used in a project"
+                      >
+                        {content}
+                        <sup aria-hidden="true">↗</sup>
+                      </Link>
+                    ) : (
+                      <span>{content}</span>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+            <ul
+              className="toolkit-concepts"
+              aria-label={`${group.title} practices`}
+            >
+              {concepts.map((item) => {
+                const evidence = skillEvidence[item];
+                return (
+                  <li key={item}>
+                    {evidence ? (
+                      <Link
+                        href={`/projects/${evidence.project}${evidence.section ? `#${evidence.section}` : ''}`}
+                      >
+                        {item}
+                      </Link>
+                    ) : (
+                      item
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
         );
       })}
-    </dl>
+    </div>
   );
 }
