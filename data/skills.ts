@@ -29,6 +29,13 @@ export const skillLogos: Record<string, string> = {
   Git: '/skills/git.svg',
 };
 
+// Tools shown as chips even though no local logo file is available yet.
+export const logoFreeTools = new Set([
+  'Oracle Database',
+  'Apache Hadoop',
+  'Apache Spark',
+]);
+
 export const skillGroups: SkillGroup[] = [
   {
     title: 'Machine Learning',
@@ -41,6 +48,8 @@ export const skillGroups: SkillGroup[] = [
       'LightGBM',
       'Supervised learning',
       'Anomaly detection',
+      'Natural language processing (NLP)',
+      'Computer vision',
       'Feature engineering',
       'Model calibration',
       'Threshold selection',
@@ -86,7 +95,10 @@ export const skillGroups: SkillGroup[] = [
       'PostgreSQL',
       'MySQL',
       'SQLite',
+      'Oracle Database',
       'MongoDB',
+      'Apache Hadoop',
+      'Apache Spark',
       'ETL/ELT',
       'Data warehousing',
     ],
