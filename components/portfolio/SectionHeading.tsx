@@ -2,7 +2,8 @@ import type { ReactNode } from 'react';
 
 type SectionHeadingProps = {
   label: string;
-  title: string;
+  title: ReactNode;
+  number?: string;
   id?: string;
   children?: ReactNode;
 };
@@ -10,14 +11,14 @@ type SectionHeadingProps = {
 export function SectionHeading({
   label,
   title,
+  number,
   id,
   children,
 }: SectionHeadingProps) {
   return (
     <div className="section-heading">
-      <p className="eyebrow">
-        <span aria-hidden="true" />
-        {label}
+      <p className="section-mark">
+        <span>§{number ?? ''}</span> {label}
       </p>
       <h2 id={id}>{title}</h2>
       {children}

@@ -1,10 +1,10 @@
 # Khalid Karroum — Portfolio
 
-A portfolio for data science, machine learning, and backend projects, with a dark technical design, blue accents, illustrated project cards, and responsive layouts.
+A portfolio for data science, machine learning, and backend projects, with an editorial, research-notebook design: warm paper, serif type, a single vermilion accent, and an interactive decision-threshold figure on the home page.
 
-The home page introduces Khalid and showcases his existing projects, skills, education, and contact links. Each section also has a dedicated page in the shared layout, with a link back home. Project details include the problem, implementation, evaluation context, limitations, and source code. The charts on project cards are decorative illustrations, not reported evaluation results.
+The home page introduces Khalid and showcases his existing projects, skills, education, and contact links. Each section also has a dedicated page in the shared layout, with a link back home. Project details include the problem, implementation, evaluation context, limitations, and source code. The charts on project rows are decorative illustrations, not reported evaluation results.
 
-The theme button in the header switches between dark and light appearances and remembers the choice in your browser. Dark is the default. On narrow screens, the menu button opens the navigation.
+The theme button in the header switches between light (paper) and dark (ink) appearances and remembers the choice in your browser. Without a saved choice, the site follows the system setting. On narrow screens, the menu button opens the navigation.
 
 ## Pages
 
