@@ -25,7 +25,7 @@ export const profile = {
   },
   linkedIn: 'https://www.linkedin.com/in/khalid-karroum/',
   resume: {
-    path: '/Khalid-Karroum-CV.pdf?v=cf9834e44bc3',
+    path: '/Khalid-Karroum-CV.pdf?v=55cfc3c07180',
     available: true,
   },
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL,
