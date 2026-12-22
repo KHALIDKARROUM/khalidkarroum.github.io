@@ -20,6 +20,7 @@ export type Project = {
   problem: string;
   outcome: string;
   repository: string;
+  demo?: string;
   featured: boolean;
   accent: 'lime' | 'blue' | 'amber' | 'violet';
   tags: string[];

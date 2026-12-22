@@ -40,6 +40,22 @@ export function ProjectArtwork({ slug }: ProjectArtworkProps) {
             <circle className="chart-point" cx="366" cy="61" r="6" />
             <circle className="chart-halo" cx="366" cy="61" r="16" />
           </>
+        ) : slug === 'tailrisk' ? (
+          <>
+            <path
+              className="chart-area"
+              d="M0 50L9 47L17 47L26 45L34 44L43 44L51 44L60 44L69 44L77 45L86 44L94 45L103 48L111 47L120 45L129 44L137 44L146 44L154 46L163 47L171 45L180 45L189 44L197 44L206 53L214 56L223 50L231 48L240 46L249 45L257 67L266 85L274 78L283 79L291 109L300 157L309 128L317 110L326 96L334 96L343 81L351 71L360 70L369 67L377 68L386 61L394 68L403 62L411 55L420 62L429 59L437 54L446 50L454 47L463 46L471 50L480 76L489 66L497 60L506 69L514 60L523 58L531 54L540 51L549 48L557 52L566 52L574 49L583 47L591 46L600 48V38H0Z"
+            />
+            <path
+              className="chart-line"
+              d="M0 50L9 47L17 47L26 45L34 44L43 44L51 44L60 44L69 44L77 45L86 44L94 45L103 48L111 47L120 45L129 44L137 44L146 44L154 46L163 47L171 45L180 45L189 44L197 44L206 53L214 56L223 50L231 48L240 46L249 45L257 67L266 85L274 78L283 79L291 109L300 157L309 128L317 110L326 96L334 96L343 81L351 71L360 70L369 67L377 68L386 61L394 68L403 62L411 55L420 62L429 59L437 54L446 50L454 47L463 46L471 50L480 76L489 66L497 60L506 69L514 60L523 58L531 54L540 51L549 48L557 52L566 52L574 49L583 47L591 46L600 48"
+            />
+            <path
+              className="chart-guide"
+              d="M0 53L9 53L17 53L26 53L34 53L43 53L51 53L60 53L69 53L77 53L86 53L94 53L103 53L111 53L120 53L129 53L137 53L146 53L154 53L163 53L171 53L180 53L189 53L197 53L206 53L214 53L223 51L231 51L240 51L249 51L257 53L266 53L274 53L283 53L291 54L300 55L309 60L317 60L326 60L334 61L343 61L351 61L360 61L369 61L377 61L386 61L394 61L403 61L411 61L420 61L429 61L437 61L446 61L454 61L463 61L471 61L480 62L489 62L497 62L506 62L514 62L523 62L531 62L540 62L549 62L557 62L566 62L574 62L583 62L591 62L600 62"
+            />
+            <path className="chart-guide" d="M0 38H600" />
+          </>
         ) : slug === 'netguard' ? (
           <>
             <path
@@ -127,13 +143,15 @@ export function ProjectArtwork({ slug }: ProjectArtworkProps) {
       <span className="artwork-label">
         {slug === 'aegis-credit'
           ? 'risk / modeling'
-          : slug === 'netguard'
-            ? 'network / anomalies'
-            : slug === 'telco-churn'
-              ? 'customer / classification'
-              : slug === 'diabetes-prediction'
-                ? 'data / exploration'
-                : 'product / marketplace'}
+          : slug === 'tailrisk'
+            ? 'market risk / limits'
+            : slug === 'netguard'
+              ? 'network / anomalies'
+              : slug === 'telco-churn'
+                ? 'customer / classification'
+                : slug === 'diabetes-prediction'
+                  ? 'data / exploration'
+                  : 'product / marketplace'}
       </span>
     </div>
   );

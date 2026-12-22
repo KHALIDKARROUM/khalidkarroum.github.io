@@ -149,6 +149,143 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: 'tailrisk',
+    title: 'TailRisk',
+    eyebrow: 'Market Risk · Model Validation',
+    oneLine:
+      'Eight models forecast how much a portfolio could lose tomorrow, then face 19 years of real markets.',
+    summary:
+      'TailRisk forecasts Value-at-Risk and Expected Shortfall with eight models, from historical simulation to GARCH, extreme value theory, and LightGBM. It then checks them day by day on real prices with the statistical tests used in risk-model validation.',
+    problem:
+      'Banks and asset managers set aside capital based on a forecast of extreme losses. A model that reacts too slowly breaks its limit when it matters most, and a model that is too cautious ties up money for nothing. The question is which one to trust, and how to prove it.',
+    outcome:
+      'On US equities, historical simulation broke its 99% limit 77 times when about 48 breaches were expected, mostly in clusters during crises. An equal-weight ensemble of four models had 51 breaches and needed about 22% less simulated capital. A simple rule based on yesterday’s VIX was statistically tied with that ensemble.',
+    repository: 'https://github.com/KHALIDKARROUM/TailRisk',
+    demo: 'https://khalidkarroum.github.io/TailRisk/',
+    featured: true,
+    accent: 'lime',
+    tags: ['Finance', 'Risk Management', 'Time Series', 'Machine Learning'],
+    tech: ['Python', 'pandas', 'SciPy', 'LightGBM', 'GitHub Actions'],
+    screenshots: [
+      {
+        src: '/projects/tailrisk/crises.png',
+        alt: 'Daily US equity returns with the loss limits of historical simulation and the ensemble, in the 2008 crisis and in 2020.',
+        caption:
+          'The two loss limits in 2008 and 2020, on US equities. Dots mark the days when the loss went beyond the limit. Historical simulation barely moves while losses pile up.',
+        width: 1760,
+        height: 688,
+      },
+      {
+        src: '/projects/tailrisk/breach_rates.png',
+        alt: 'Breach rate of the eight models on three portfolios, compared with the 1% target and its 95% sampling range.',
+        caption:
+          'Share of days beyond the 99% limit for each model and portfolio. Models outside the shaded range are rejected.',
+        width: 1760,
+        height: 624,
+      },
+    ],
+    metrics: [
+      {
+        label: 'Out-of-sample test',
+        value: '4,806 days',
+        context:
+          'From December 2007 to December 2026, on three portfolios of exchange-traded funds. Every forecast uses only data known the evening before.',
+      },
+      {
+        label: 'Limit breaches, US equities',
+        value: '51 vs 77',
+        context:
+          'Ensemble against historical simulation, with about 48 expected. The ensemble passes the breach-count test on all three portfolios.',
+      },
+      {
+        label: 'Simulated capital',
+        value: '19–23% lower',
+        context:
+          'Ensemble against historical simulation across the three portfolios, with a simplified Basel 2.5 formula. This is not a regulatory calculation.',
+      },
+    ],
+    architecture: [
+      'Market data & checks',
+      'Volatility & tail models',
+      'Daily walk-forward',
+      'Statistical tests',
+      'Dashboard & command line',
+    ],
+    sections: [
+      {
+        id: 'models',
+        title: 'Models',
+        summary:
+          'Apart from historical simulation, each model multiplies a volatility forecast by the tail of a standardised loss.',
+        bullets: [
+          'Volatility comes from EWMA, GARCH, GJR-GARCH, or a LightGBM correction to EWMA.',
+          'Tails are normal, Student-t, empirical, or a generalised Pareto distribution (extreme value theory).',
+          'The GJR-GARCH estimator is written from scratch and tested against the reference arch package.',
+          'LightGBM is trained with gamma deviance on squared returns, which matches the QLIKE loss used to compare volatility forecasts.',
+        ],
+      },
+      {
+        id: 'validation',
+        title: 'Validation',
+        summary:
+          'Calibration tests ask whether a model is right. Scoring rules ask which model is better.',
+        bullets: [
+          'Kupiec, Christoffersen, and McNeil-Frey tests check the number, the clustering, and the size of the breaches.',
+          'Diebold-Mariano tests and a model confidence set compare the models on a joint VaR and Expected Shortfall loss.',
+          'An automated test replaces the future with a fake market and checks that no earlier forecast changes, for all eight models.',
+          'The test suite and the linter run on GitHub Actions at every push.',
+        ],
+      },
+      {
+        id: 'machine-learning',
+        title: 'Did machine learning help?',
+        summary:
+          'Not by itself. LightGBM matched the best GARCH model only when it could see the VIX.',
+        bullets: [
+          'Without the VIX, LightGBM scored worse than GJR-GARCH with an extreme-value tail on all three portfolios, significantly on two.',
+          'Five other random seeds gave between 49 and 54 breaches and the same conclusion.',
+          'Using yesterday’s VIX directly, with no volatility model, was statistically tied with the ensemble. This check was added after the main results.',
+        ],
+      },
+      {
+        id: 'limitations',
+        title: 'Limits',
+        summary:
+          'The results describe eight liquid funds and a simplified capital rule, not a trading book.',
+        bullets: [
+          'On the multi-asset portfolio, breaches still cluster for every model.',
+          'The funds were chosen today among funds that still exist, and daily rebalancing ignores costs.',
+          'The capital formula leaves out stressed VaR and scales one-day risk to ten days with a square-root rule.',
+          'This is educational research, not investment advice.',
+        ],
+      },
+    ],
+    evidence: [
+      {
+        label: 'Live dashboard',
+        url: 'https://khalidkarroum.github.io/TailRisk/',
+      },
+      {
+        label: 'Method, formulas & references',
+        url: 'https://github.com/KHALIDKARROUM/TailRisk/blob/main/docs/method.md',
+      },
+      {
+        label: 'Result tables',
+        url: 'https://github.com/KHALIDKARROUM/TailRisk/tree/main/results',
+      },
+    ],
+    lessons: [
+      'The right number of breaches is not enough. They also need to be spread out over time.',
+      'The information given to a model can matter more than the algorithm.',
+      'A very simple rule belongs in every comparison, because it can match the complex models.',
+    ],
+    futureImprovements: [
+      'Model the assets jointly, so that changing correlations are captured.',
+      'Reduce the clustering that remains on the multi-asset portfolio.',
+      'Add stressed VaR and a ten-day backtest without the square-root rule.',
+    ],
+  },
+  {
     slug: 'aegis-credit',
     title: 'Aegis-Credit',
     eyebrow: 'Financial ML · Model Governance',

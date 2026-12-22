@@ -9,7 +9,7 @@ The theme button in the header switches between light (paper) and dark (ink) app
 ## Pages
 
 - `/` — introduction, about, skills, project gallery, and contact
-- `/projects` — all six projects, including Price Monitor
+- `/projects` — all seven projects, including Price Monitor
 - `/projects/[slug]` — project details
 - `/skills` — skill groups and technologies
 - `/about` — personal introduction, interests, working approach, current study, and completed internship project
@@ -50,6 +50,8 @@ Email, LinkedIn, GitHub, and the CV are shown on the Contact page and in the sha
 The English CV is included at `public/Khalid-Karroum-CV.pdf`, and `resume.available` is enabled. The “View CV” links open the PDF in a new browser tab. Replace that file and update the version query in `resume.path` when the CV changes to avoid cached copies. The current PDF was supplied as `Karroum_Khalid_resume.pdf` from the owner's Desktop. The owner's earlier CV supplied the six-month duration shown in availability details; the owner later moved the start to February 2027. Employer names, workplace locations, and dates for the completed internship are intentionally omitted from the portfolio and public CV. The internship title describes the project work rather than a verified HR title.
 
 Price Monitor screenshots were captured from a local run against its public historical snapshot, without supplier quotes. The case study's numbers are tied to `public/projects/price-monitor/evaluation.md`, an excerpt of the project's generated research results. They do not represent measured business impact.
+
+TailRisk figures come from the project's `docs/img` folder, and its numbers from `results/summary.csv` and `results/robustness.csv` in the TailRisk repository. An optional `demo` URL in `data/projects.ts` adds a live-demo link to the case study.
 
 `skillEvidence` in `data/skills.ts` links demonstrated skills to relevant case-study sections. Unlinked items are labeled “Familiarity”. Power BI, PySpark, MLflow, and Airflow are omitted because the owner has not used them in a project yet.
 

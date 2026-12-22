@@ -141,6 +141,7 @@ type SkillEvidence = { project: string; section?: string };
 export const skillEvidence: Record<string, SkillEvidence> = {
   'scikit-learn': { project: 'telco-churn', section: 'section-1' },
   PyTorch: { project: 'netguard', section: 'section-1' },
+  LightGBM: { project: 'tailrisk', section: 'machine-learning' },
   'Supervised learning': { project: 'telco-churn', section: 'section-1' },
   'Anomaly detection': { project: 'netguard', section: 'section-1' },
   'Feature engineering': {

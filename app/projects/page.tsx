@@ -16,7 +16,7 @@ export default function ProjectsPage() {
           <span>§02</span> Index of work
         </p>
         <h1>
-          Six projects, <em>each with its limits written down.</em>
+          Seven projects, <em>each with its limits written down.</em>
         </h1>
         <p className="page-lede">
           From a completed internship to coursework and personal builds. Every

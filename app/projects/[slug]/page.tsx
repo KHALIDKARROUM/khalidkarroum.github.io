@@ -87,11 +87,19 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             <dd>{project.tech.join(', ')}</dd>
           </div>
           <div>
-            <dt>Source</dt>
+            <dt>{project.demo ? 'Source & demo' : 'Source'}</dt>
             <dd>
               <a className="inline-link" href={project.repository}>
                 GitHub repository <ArrowUpRight size={13} aria-hidden="true" />
               </a>
+              {project.demo && (
+                <>
+                  <br />
+                  <a className="inline-link" href={project.demo}>
+                    Live dashboard <ArrowUpRight size={13} aria-hidden="true" />
+                  </a>
+                </>
+              )}
             </dd>
           </div>
         </dl>
