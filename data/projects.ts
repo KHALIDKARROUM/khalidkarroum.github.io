@@ -153,13 +153,13 @@ export const projects: Project[] = [
     title: 'TailRisk',
     eyebrow: 'Market Risk · Model Validation',
     oneLine:
-      'Eight models forecast how much a portfolio could lose tomorrow, then face 19 years of real markets.',
+      'Which risk model can a Moroccan company trust? Eight of them face the dollar, oil, and Maroc Telecom, in dirhams.',
     summary:
-      'TailRisk forecasts Value-at-Risk and Expected Shortfall with eight models, from historical simulation to GARCH, extreme value theory, and LightGBM. It then checks them day by day on real prices with the statistical tests used in risk-model validation.',
+      'TailRisk forecasts how much a Moroccan company or investor could lose tomorrow, in dirhams. Eight models, from historical simulation to GARCH, extreme value theory, and LightGBM, are checked day by day on 19 years of prices with the statistical tests used in risk-model validation.',
     problem:
-      'Banks and asset managers set aside capital based on a forecast of extreme losses. A model that reacts too slowly breaks its limit when it matters most, and a model that is too cautious ties up money for nothing. The question is which one to trust, and how to prove it.',
+      'A Moroccan company pays for oil in dollars and earns dirhams, so both prices can hurt it overnight. Most risk models are built and tested on Wall Street. The question is which ones still hold for Moroccan risks, and how to prove it.',
     outcome:
-      'On US equities, historical simulation broke its 99% limit 77 times when about 48 breaches were expected, mostly in clusters during crises. An equal-weight ensemble of four models had 51 breaches and needed about 22% less simulated capital. A simple rule based on yesterday’s VIX was statistically tied with that ensemble.',
+      'On the oil bill, historical simulation broke its 99% limit 72 times when about 49 breaches were expected. An equal-weight ensemble of four models had 51, and it had the best average score on all three Moroccan risks. A simple rule based on yesterday’s VIX, statistically tied with the ensemble on US equities, was clearly worse on every Moroccan risk.',
     repository: 'https://github.com/KHALIDKARROUM/TailRisk',
     demo: 'https://khalidkarroum.github.io/TailRisk/',
     featured: true,
@@ -169,39 +169,39 @@ export const projects: Project[] = [
     screenshots: [
       {
         src: '/projects/tailrisk/crises.png',
-        alt: 'Daily US equity returns with the loss limits of historical simulation and the ensemble, in the 2008 crisis and in 2020.',
+        alt: 'Daily gains and losses with the loss limits of historical simulation and the ensemble, for an oil bill in 2020 and a dollar bill in 2022.',
         caption:
-          'The two loss limits in 2008 and 2020, on US equities. Dots mark the days when the loss went beyond the limit. Historical simulation barely moves while losses pile up.',
+          'The two loss limits for a company that has to buy oil in 2020 and dollars in 2022. Dots mark the days when the loss went beyond the limit. Historical simulation reacts late while losses pile up.',
         width: 1760,
         height: 688,
       },
       {
         src: '/projects/tailrisk/breach_rates.png',
-        alt: 'Breach rate of the eight models on three portfolios, compared with the 1% target and its 95% sampling range.',
+        alt: 'Breach rate of the eight models on the dollar bill, the oil bill, Maroc Telecom, and US equity, compared with the 1% target and its 95% sampling range.',
         caption:
-          'Share of days beyond the 99% limit for each model and portfolio. Models outside the shaded range are rejected.',
-        width: 1760,
+          'Share of days beyond the 99% limit for each model and risk. Models outside the shaded range are rejected.',
+        width: 2080,
         height: 624,
       },
     ],
     metrics: [
       {
         label: 'Out-of-sample test',
-        value: '4,806 days',
+        value: '4,885 days',
         context:
-          'From December 2007 to December 2026, on three portfolios of exchange-traded funds. Every forecast uses only data known the evening before.',
+          'From November 2007 to December 2026, on three Moroccan risks in dirhams. Every forecast uses only data known the evening before.',
       },
       {
-        label: 'Limit breaches, US equities',
-        value: '51 vs 77',
+        label: 'Limit breaches, oil bill',
+        value: '51 vs 72',
         context:
-          'Ensemble against historical simulation, with about 48 expected. The ensemble passes the breach-count test on all three portfolios.',
+          'Ensemble against historical simulation, with about 49 expected. For the dollar bill it is 55 against 63, and for Maroc Telecom 51 against 71.',
       },
       {
         label: 'Simulated capital',
-        value: '19–23% lower',
+        value: '5–19% lower',
         context:
-          'Ensemble against historical simulation across the three portfolios, with a simplified Basel 2.5 formula. This is not a regulatory calculation.',
+          'Ensemble against historical simulation across the three Moroccan risks, with a simplified Basel 2.5 formula. This is not a regulatory calculation.',
       },
     ],
     architecture: [
@@ -212,6 +212,17 @@ export const projects: Project[] = [
       'Dashboard & command line',
     ],
     sections: [
+      {
+        id: 'data',
+        title: 'Data',
+        summary:
+          'Everything is measured in dirhams. Finding prices good enough for a risk model was part of the work.',
+        bullets: [
+          'Dirham rates are the official daily rates of the Bank of Italy. Yahoo’s dollar rate was rejected: its daily moves are four times larger and do not follow the euro-dollar rate.',
+          'One Maroc Telecom dividend was in dirhams while the others were in euros. The code detects and converts it, and a test covers it.',
+          'Casablanca Stock Exchange prices are not used. Only three years are free, and the terms do not allow republishing them.',
+        ],
+      },
       {
         id: 'models',
         title: 'Models',
@@ -232,6 +243,7 @@ export const projects: Project[] = [
         bullets: [
           'Kupiec, Christoffersen, and McNeil-Frey tests check the number, the clustering, and the size of the breaches.',
           'Diebold-Mariano tests and a model confidence set compare the models on a joint VaR and Expected Shortfall loss.',
+          'US equities are kept as a reference market. There, the ensemble had 51 breaches against 77 for historical simulation, with about 48 expected.',
           'An automated test replaces the future with a fake market and checks that no earlier forecast changes, for all eight models.',
           'The test suite and the linter run on GitHub Actions at every push.',
         ],
@@ -240,22 +252,23 @@ export const projects: Project[] = [
         id: 'machine-learning',
         title: 'Did machine learning help?',
         summary:
-          'Not by itself. LightGBM matched the best GARCH model only when it could see the VIX.',
+          'Not on the Moroccan risks. LightGBM never scored better than GJR-GARCH with an extreme-value tail.',
         bullets: [
-          'Without the VIX, LightGBM scored worse than GJR-GARCH with an extreme-value tail on all three portfolios, significantly on two.',
-          'Five other random seeds gave between 49 and 54 breaches and the same conclusion.',
-          'Using yesterday’s VIX directly, with no volatility model, was statistically tied with the ensemble. This check was added after the main results.',
+          'Five other random seeds gave the same conclusion on all three risks.',
+          'On US equities, LightGBM scored clearly worse than the ensemble once the VIX was removed. On the Moroccan risks, that gap was not significant.',
+          'The VIX closes a few hours after the dirham rate is fixed. Using the VIX of the day before did not change the ensemble’s score significantly.',
         ],
       },
       {
         id: 'limitations',
         title: 'Limits',
         summary:
-          'The results describe eight liquid funds and a simplified capital rule, not a trading book.',
+          'The results describe three simple positions and a simplified capital rule, not a real treasury.',
         bullets: [
-          'On the multi-asset portfolio, breaches still cluster for every model.',
-          'The funds were chosen today among funds that still exist, and daily rebalancing ignores costs.',
-          'The capital formula leaves out stressed VaR and scales one-day risk to ten days with a square-root rule.',
+          'Maroc Telecom prices come from its Paris listing, which trades very little today.',
+          'The official dollar rate reacts slowly to shocks, so one-day dollar risk is probably a little understated.',
+          'Breaches still cluster for the dollar and the oil bill, even with the ensemble.',
+          'Bills are measured without the hedges, stocks, or price clauses a real company may have.',
           'This is educational research, not investment advice.',
         ],
       },
@@ -276,13 +289,13 @@ export const projects: Project[] = [
     ],
     lessons: [
       'The right number of breaches is not enough. They also need to be spread out over time.',
-      'The information given to a model can matter more than the algorithm.',
-      'A very simple rule belongs in every comparison, because it can match the complex models.',
+      'A rule that works in one market has to be tested again in another.',
+      'Checking where the data comes from matters as much as choosing the model.',
     ],
     futureImprovements: [
-      'Model the assets jointly, so that changing correlations are captured.',
-      'Reduce the clustering that remains on the multi-asset portfolio.',
-      'Add stressed VaR and a ten-day backtest without the square-root rule.',
+      'Test the models on the Casablanca index with licensed prices.',
+      'Reduce the clustering that remains on the dollar and the oil bill.',
+      'Add the hedges and price clauses that a real importer uses.',
     ],
   },
   {
