@@ -195,11 +195,11 @@ export const projects: Project[] = [
         label: 'Limit breaches, oil bill',
         value: '51 vs 72',
         context:
-          'Ensemble against historical simulation, with about 49 expected. For the dollar bill it is 55 against 63, and for Maroc Telecom 51 against 71.',
+          'Ensemble against historical simulation, with about 49 expected. For the dollar bill it is 54 against 63, and for Maroc Telecom 51 against 71.',
       },
       {
         label: 'Simulated capital',
-        value: '5–19% lower',
+        value: '6–19% lower',
         context:
           'Ensemble against historical simulation across the three Moroccan risks, with a simplified Basel 2.5 formula. This is not a regulatory calculation.',
       },
@@ -219,7 +219,7 @@ export const projects: Project[] = [
           'Everything is measured in dirhams. Finding prices good enough for a risk model was part of the work.',
         bullets: [
           'Dirham rates are the official daily rates of the Bank of Italy. Yahoo’s dollar rate was rejected: its daily moves are four times larger and do not follow the euro-dollar rate.',
-          'One Maroc Telecom dividend was in dirhams while the others were in euros. The code detects and converts it, and a test covers it.',
+          'Yahoo converts every past Maroc Telecom dividend at today’s euro rate, and since 2021 dates it two trading days too early. The project stores the real amounts and dates, and tests cover them.',
           'Casablanca Stock Exchange prices are not used. Only three years are free, and the terms do not allow republishing them.',
         ],
       },
@@ -243,7 +243,7 @@ export const projects: Project[] = [
         bullets: [
           'Kupiec, Christoffersen, and McNeil-Frey tests check the number, the clustering, and the size of the breaches.',
           'Diebold-Mariano tests and a model confidence set compare the models on a joint VaR and Expected Shortfall loss.',
-          'US equities are kept as a reference market. There, the ensemble had 51 breaches against 77 for historical simulation, with about 48 expected.',
+          'US equities are kept as a reference market. There, the ensemble had 50 breaches against 77 for historical simulation, with about 48 expected.',
           'An automated test replaces the future with a fake market and checks that no earlier forecast changes, for all eight models.',
           'The test suite and the linter run on GitHub Actions at every push.',
         ],
@@ -255,7 +255,7 @@ export const projects: Project[] = [
           'Not on the Moroccan risks. LightGBM never scored better than GJR-GARCH with an extreme-value tail.',
         bullets: [
           'Five other random seeds gave the same conclusion on all three risks.',
-          'On US equities, LightGBM scored clearly worse than the ensemble once the VIX was removed. On the Moroccan risks, that gap was not significant.',
+          'On US equities, LightGBM fell from level with the ensemble to clearly worse once the VIX was removed. On the Moroccan risks, removing it changed little.',
           'The VIX closes a few hours after the dirham rate is fixed. Using the VIX of the day before did not change the ensemble’s score significantly.',
         ],
       },
