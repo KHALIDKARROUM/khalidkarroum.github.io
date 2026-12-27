@@ -335,6 +335,14 @@ export const projects: Project[] = [
         height: 735,
       },
       {
+        src: '/projects/blackjack-rl/betting.png',
+        alt: 'Left, a table of bets from 1 to 64: they rise with the count and with the points the agent has. Right, the share of players who go broke with each goal: 4% with bets of 1 or 8, 68% when the goal is to win the most points, 2% when it is to make points grow, and 0% when it is to be careful.',
+        caption:
+          'Left: the bets the agent learned, to make its points grow. Right: the players who lost everything, for each goal.',
+        width: 1935,
+        height: 735,
+      },
+      {
         src: '/projects/blackjack-rl/network.png',
         alt: 'Two charts. The neural network learns with far fewer hands than the table. For 16 against a 10, the values from the table jump from one count to the next, while those of the network change smoothly.',
         caption:
@@ -406,12 +414,24 @@ export const projects: Project[] = [
         ],
       },
       {
+        id: 'betting',
+        title: 'Winning on average is not enough',
+        summary:
+          'The agent that counts cards could still lose everything, because nothing told it that this is a problem. A new agent sees how many points it has and chooses its bet, from 1 to 64. Three versions learned from the same hands, each with a different goal.',
+        bullets: [
+          'The test: 4,000 new players for each goal, starting with 1,000 points, for up to 20,000 hands.',
+          'Rewarded for winning the most points, the agent has a high average of 3,440 points, but 68% of its players go broke. A few lucky ones hide the others.',
+          'Rewarded for making its points grow, only 2% go broke, against 4% with bets of 1 or 8, and the middle player ends with 2,029 points instead of 1,640.',
+          'This second agent bets a share of what it has. It found a rule close to the Kelly criterion, without being told.',
+        ],
+      },
+      {
         id: 'validation',
         title: 'Validation',
         summary:
           'The basic game is small enough to work out the perfect strategy from the card odds. The agents never see it: it is only used to grade them, without any luck.',
         bullets: [
-          'Every comparison is repeated with several random seeds, because one run can just be lucky.',
+          'Comparisons use several random seeds or thousands of players, because one run can just be lucky.',
           'The network’s gradients are checked against numerical ones.',
           'The web page has its own checks: its games must give the same average results as the Python ones.',
           'The checks run on GitHub Actions with Python 3.11 and 3.14, and one command trains the agent and opens the game.',
@@ -425,6 +445,7 @@ export const projects: Project[] = [
         bullets: [
           'There is no split, so the results do not describe a full casino game.',
           'The agent that wins on average is ahead only 57% of the time after 1,000 hands, and 96% after 100,000.',
+          'A good way of betting cannot replace a small start: with 100 points, 64% of the players still go broke.',
           'Counting beats the dealer with one deck. With six decks, the same training and the same bets were not enough.',
           'To reach the same level, the network needs about twice the computing time of the table.',
           'This is a project to learn reinforcement learning, not advice to gamble.',
@@ -447,12 +468,13 @@ export const projects: Project[] = [
     ],
     lessons: [
       'More training does not fix a bad way of exploring. It can make the mistake more certain.',
+      'An agent does exactly what you reward. Choosing the goal is part of the work.',
       'One result says very little about a decision. A fair grade needs many hands, or a way to remove the luck.',
       'A smarter model is not always the better choice. Here, the network saves hands but not time.',
     ],
     futureImprovements: [
       'Add splitting pairs, to get closer to the real game.',
-      'Let the agent choose the size of its bet, instead of two fixed bets.',
+      'Bring the new bets to the online game, which still uses bets of 1 or 8.',
       'Try a game that is too large for an exact answer, such as Connect Four.',
     ],
   },
