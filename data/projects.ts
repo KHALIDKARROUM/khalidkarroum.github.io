@@ -320,11 +320,11 @@ export const projects: Project[] = [
     screenshots: [
       {
         src: '/projects/blackjack-rl/game.png',
-        alt: 'The online card counting game. On the left, a hand lost 21 to 19 with a bet of 8. On the right, the counting rules, the bet the agent would choose, and the value of the next hand for each count.',
+        alt: 'The online card counting game. On the left, a hand lost 21 to 20 with a bet of 32, and seven chips from 1 to 64. On the right, the bets of three agents with different goals, and how each bet would change the points: up by 1.2% with 16, down by 12% with 64.',
         caption:
-          'The card counting game, with the agent’s view switched on. This hand was lost with good decisions: the page keeps luck and mistakes apart.',
+          'The card counting game, with the agents’ view switched on. This hand was lost with good decisions. On the right, what each bet does to your points: 16 makes them grow, 64 makes them shrink.',
         width: 1920,
-        height: 1176,
+        height: 1314,
       },
       {
         src: '/projects/blackjack-rl/counting.png',
@@ -423,6 +423,7 @@ export const projects: Project[] = [
           'Rewarded for winning the most points, the agent has a high average of 3,440 points, but 68% of its players go broke. A few lucky ones hide the others.',
           'Rewarded for making its points grow, only 2% go broke, against 4% with bets of 1 or 8, and the middle player ends with 2,029 points instead of 1,640.',
           'This second agent bets a share of what it has. It found a rule close to the Kelly criterion, without being told.',
+          'In the online game, you start with 1,000 points, compare your bets with these three agents, and can go broke too.',
         ],
       },
       {
@@ -474,7 +475,6 @@ export const projects: Project[] = [
     ],
     futureImprovements: [
       'Add splitting pairs, to get closer to the real game.',
-      'Bring the new bets to the online game, which still uses bets of 1 or 8.',
       'Try a game that is too large for an exact answer, such as Connect Four.',
     ],
   },
