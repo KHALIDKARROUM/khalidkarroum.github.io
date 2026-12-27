@@ -9,7 +9,7 @@ The theme button in the header switches between light (paper) and dark (ink) app
 ## Pages
 
 - `/` — introduction, about, skills, project gallery, and contact
-- `/projects` — all seven projects, including Price Monitor
+- `/projects` — all eight projects, including Price Monitor
 - `/projects/[slug]` — project details
 - `/skills` — skill groups and technologies
 - `/about` — personal introduction, interests, working approach, current study, and completed internship project
@@ -51,7 +51,9 @@ The English CV is included at `public/Khalid-Karroum-CV.pdf`, and `resume.availa
 
 Price Monitor screenshots were captured from a local run against its public historical snapshot, without supplier quotes. The case study's numbers are tied to `public/projects/price-monitor/evaluation.md`, an excerpt of the project's generated research results. They do not represent measured business impact.
 
-TailRisk figures come from the project's `docs/img` folder, and its numbers from `results/summary.csv` and `results/robustness.csv` in the TailRisk repository. An optional `demo` URL in `data/projects.ts` adds a live-demo link to the case study.
+TailRisk figures come from the project's `docs/img` folder, and its numbers from `results/summary.csv` and `results/robustness.csv` in the TailRisk repository. An optional `demo` URL in `data/projects.ts` adds a live-demo link to the case study, and `demoLabel` changes its text.
+
+Blackjack RL figures and numbers come from the README of the blackjack-rl repository, except the game screenshot, which was captured from a local run of its web page.
 
 `skillEvidence` in `data/skills.ts` links demonstrated skills to relevant case-study sections. Unlinked items are labeled “Familiarity”. Power BI, PySpark, MLflow, and Airflow are omitted because the owner has not used them in a project yet.
 

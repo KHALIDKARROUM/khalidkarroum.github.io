@@ -299,6 +299,164 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: 'blackjack-rl',
+    title: 'Blackjack RL',
+    eyebrow: 'Reinforcement Learning · Decisions Under Uncertainty',
+    oneLine:
+      'Agents that learn blackjack by playing, count cards, and beat the dealer with one deck.',
+    summary:
+      'Blackjack RL trains agents to hit, stand, or double by playing millions of hands, without ever being told the card odds. It compares Monte Carlo, Q-learning, and a small neural network, then adds a real deck and card counting. Anyone can play against the trained agents online.',
+    problem:
+      'In blackjack, a good decision can lose and a bad one can win. An agent only sees the result of each hand, so it has to find the good moves in spite of the luck. The question is how it should explore, and how to prove that what it learned is right.',
+    outcome:
+      'After 1 million hands, the agents lose 0.035 per hand on average, against 0.034 for the best possible play. With one real deck, an agent that counts cards and bets 1 or 8 wins 0.03 per hand. A small neural network learns from about 10 times fewer hands than a table, but it does not save computing time here.',
+    repository: 'https://github.com/KHALIDKARROUM/blackjack-rl',
+    demo: 'https://khalidkarroum.github.io/blackjack-rl/web/',
+    demoLabel: 'Play online',
+    featured: true,
+    accent: 'violet',
+    tags: ['Reinforcement Learning', 'Simulation', 'Neural Networks'],
+    tech: ['Python', 'NumPy', 'Numba', 'JavaScript', 'GitHub Actions'],
+    screenshots: [
+      {
+        src: '/projects/blackjack-rl/game.png',
+        alt: 'The online card counting game. On the left, a hand lost 21 to 19 with a bet of 8. On the right, the counting rules, the bet the agent would choose, and the value of the next hand for each count.',
+        caption:
+          'The card counting game, with the agent’s view switched on. This hand was lost with good decisions: the page keeps luck and mistakes apart.',
+        width: 1920,
+        height: 1176,
+      },
+      {
+        src: '/projects/blackjack-rl/counting.png',
+        alt: 'Two charts. The agent that counts cards starts far behind the one that ignores the count and overtakes it after 10 million hands. The value of the next hand rises from minus 0.034 at a low count to plus 0.031 at a high count.',
+        caption:
+          'Left: the count helps, but only after many more hands. Right: what the next hand is worth for each count. The agent bets 8 only when it is positive.',
+        width: 1935,
+        height: 735,
+      },
+      {
+        src: '/projects/blackjack-rl/network.png',
+        alt: 'Two charts. The neural network learns with far fewer hands than the table. For 16 against a 10, the values from the table jump from one count to the next, while those of the network change smoothly.',
+        caption:
+          'Left: the network needs far fewer hands. Right: why. After 1 million hands, the table still guesses each count separately, while the network shares what it learns.',
+        width: 1935,
+        height: 735,
+      },
+    ],
+    metrics: [
+      {
+        label: 'Average result per hand',
+        value: '−0.035',
+        context:
+          'After 1 million training hands, mean of 8 runs. The best possible play gets −0.034 and random moves −0.510. A win counts 1, or 2 after a double.',
+      },
+      {
+        label: 'With card counting',
+        value: '+0.03',
+        context:
+          'One deck, betting 1 or 8, tested on 80 million new hands. With six decks and the same bets, the agent still loses a little (−0.003).',
+      },
+      {
+        label: 'Hands, network vs table',
+        value: '10× fewer',
+        context:
+          'The network reaches −0.0047 after 1 million hands, and the table −0.0046 after 10 million. With 30 million hands, they are equal.',
+      },
+    ],
+    architecture: [
+      'Game rules & card odds',
+      'Learning agents',
+      'Exact best strategy',
+      'Repeated runs',
+      'Charts & online game',
+    ],
+    sections: [
+      {
+        id: 'exploration',
+        title: 'The hand it kept getting wrong',
+        summary:
+          'With 16 against a dealer’s 10, hitting is better than standing, but only just. The first agent got it wrong, and more training made it worse.',
+        bullets: [
+          'With a random move 10% of the time, Monte Carlo was right in 22% of 100 runs after 1 million hands, and in none of 20 runs after 10 million.',
+          'The random moves that came later in the hand made hitting look worse than it is. The agent was learning the value of its own bad moves.',
+          'Exploring less and less over time was only a partial fix: 60% of the runs were right after 10 million hands.',
+          'Exploring only on the first move of each hand solved it: 75% after 1 million hands, and all 20 runs after 10 million.',
+        ],
+      },
+      {
+        id: 'agents',
+        title: 'Agents',
+        summary:
+          'The agents are written in Python and NumPy, without a reinforcement learning library.',
+        bullets: [
+          'Monte Carlo waits for the end of the hand, then learns from the real result.',
+          'Q-learning learns after every move, from its own estimate of the next situation. It needs fewer hands at the start: −0.094 after 10,000 hands, against −0.105 for Monte Carlo.',
+          'The neural network has one hidden layer and its own training code. It has 1,091 numbers to learn, against 9,240 for the table.',
+        ],
+      },
+      {
+        id: 'counting',
+        title: 'Counting cards',
+        summary:
+          'A real deck remembers what was played. The agent sees the count, and learns what the next hand is worth before it bets.',
+        bullets: [
+          'The next hand is worth −0.034 when the count is very low and +0.031 when it is very high. It is positive for about a third of the hands.',
+          'With 11 times more situations to learn, the counting agent is much worse at first. It needs about 10 million hands to catch up.',
+          'The count also decides the hard 16 against a 10: on average, the agents learned to hit when it is low and to stand when it is high.',
+        ],
+      },
+      {
+        id: 'validation',
+        title: 'Validation',
+        summary:
+          'The basic game is small enough to work out the perfect strategy from the card odds. The agents never see it: it is only used to grade them, without any luck.',
+        bullets: [
+          'Every comparison is repeated with several random seeds, because one run can just be lucky.',
+          'The network’s gradients are checked against numerical ones.',
+          'The web page has its own checks: its games must give the same average results as the Python ones.',
+          'The checks run on GitHub Actions with Python 3.11 and 3.14, and one command trains the agent and opens the game.',
+        ],
+      },
+      {
+        id: 'limitations',
+        title: 'Limits',
+        summary:
+          'The game is simplified, and the advantage from counting is small next to the luck.',
+        bullets: [
+          'There is no split, so the results do not describe a full casino game.',
+          'The agent that wins on average is ahead only 57% of the time after 1,000 hands, and 96% after 100,000.',
+          'Counting beats the dealer with one deck. With six decks, the same training and the same bets were not enough.',
+          'To reach the same level, the network needs about twice the computing time of the table.',
+          'This is a project to learn reinforcement learning, not advice to gamble.',
+        ],
+      },
+    ],
+    evidence: [
+      {
+        label: 'Play the simple game',
+        url: 'https://khalidkarroum.github.io/blackjack-rl/web/',
+      },
+      {
+        label: 'Play the card counting game',
+        url: 'https://khalidkarroum.github.io/blackjack-rl/web/#count',
+      },
+      {
+        label: 'Results, rules & method',
+        url: 'https://github.com/KHALIDKARROUM/blackjack-rl#readme',
+      },
+    ],
+    lessons: [
+      'More training does not fix a bad way of exploring. It can make the mistake more certain.',
+      'One result says very little about a decision. A fair grade needs many hands, or a way to remove the luck.',
+      'A smarter model is not always the better choice. Here, the network saves hands but not time.',
+    ],
+    futureImprovements: [
+      'Add splitting pairs, to get closer to the real game.',
+      'Let the agent choose the size of its bet, instead of two fixed bets.',
+      'Try a game that is too large for an exact answer, such as Connect Four.',
+    ],
+  },
+  {
     slug: 'aegis-credit',
     title: 'Aegis-Credit',
     eyebrow: 'Financial ML · Model Governance',

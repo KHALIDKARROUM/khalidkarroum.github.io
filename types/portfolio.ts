@@ -21,6 +21,7 @@ export type Project = {
   outcome: string;
   repository: string;
   demo?: string;
+  demoLabel?: string;
   featured: boolean;
   accent: 'lime' | 'blue' | 'amber' | 'violet';
   tags: string[];

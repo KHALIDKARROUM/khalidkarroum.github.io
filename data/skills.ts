@@ -47,6 +47,7 @@ export const skillGroups: SkillGroup[] = [
       'XGBoost',
       'LightGBM',
       'Supervised learning',
+      'Reinforcement learning',
       'Anomaly detection',
       'Natural language processing (NLP)',
       'Computer vision',
@@ -143,6 +144,7 @@ export const skillEvidence: Record<string, SkillEvidence> = {
   PyTorch: { project: 'netguard', section: 'section-1' },
   LightGBM: { project: 'tailrisk', section: 'machine-learning' },
   'Supervised learning': { project: 'telco-churn', section: 'section-1' },
+  'Reinforcement learning': { project: 'blackjack-rl', section: 'agents' },
   'Anomaly detection': { project: 'netguard', section: 'section-1' },
   'Feature engineering': {
     project: 'price-monitor',

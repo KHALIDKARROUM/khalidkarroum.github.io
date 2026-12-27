@@ -96,7 +96,8 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 <>
                   <br />
                   <a className="inline-link" href={project.demo}>
-                    Live dashboard <ArrowUpRight size={13} aria-hidden="true" />
+                    {project.demoLabel ?? 'Live dashboard'}{' '}
+                    <ArrowUpRight size={13} aria-hidden="true" />
                   </a>
                 </>
               )}
