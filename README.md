@@ -53,7 +53,7 @@ Price Monitor screenshots were captured from a local run against its public hist
 
 TailRisk figures come from the project's `docs/img` folder, and its numbers from `results/summary.csv` and `results/robustness.csv` in the TailRisk repository. An optional `demo` URL in `data/projects.ts` adds a live-demo link to the case study, and `demoLabel` changes its text.
 
-Blackjack RL figures and numbers come from the README of the blackjack-rl repository, except the game screenshot, which was captured from a local run of its web page.
+Blackjack RL figures and numbers come from the README of the blackjack-rl repository.
 
 `skillEvidence` in `data/skills.ts` links demonstrated skills to relevant case-study sections. Unlinked items are labeled “Familiarity”. Power BI, PySpark, MLflow, and Airflow are omitted because the owner has not used them in a project yet.
 

@@ -305,11 +305,11 @@ export const projects: Project[] = [
     oneLine:
       'Agents that learn blackjack by playing, count cards, and beat the dealer with one deck.',
     summary:
-      'Blackjack RL trains agents to hit, stand, or double by playing millions of hands, without ever being told the card odds. It compares Monte Carlo, Q-learning, and a small neural network, then adds a real deck and card counting. Anyone can play against the trained agents online.',
+      'Blackjack RL trains agents to hit, stand, or double by playing millions of hands, without ever being told the card odds. It compares Q-learning, Monte Carlo, and neural networks, then adds a real deck, card counting, and an agent that sees every card left. Anyone can play online and compare each move with the agents.',
     problem:
       'In blackjack, a good decision can lose and a bad one can win. An agent only sees the result of each hand, so it has to find the good moves in spite of the luck. The question is how it should explore, and how to prove that what it learned is right.',
     outcome:
-      'After 1 million hands, the agents lose 0.035 per hand on average, against 0.034 for the best possible play. With one real deck, an agent that counts cards and bets 1 or 8 wins 0.03 per hand. A small neural network learns from about 10 times fewer hands than a table, but it does not save computing time here.',
+      'After 1 million hands, the agents lose 0.035 per hand on average, against 0.034 for the best possible play. With one real deck, an agent that counts cards and bets 1 or 8 wins 0.03 per hand. The last agent sees every card left: with the same bets it wins 0.04 per hand, and its moves are almost perfect.',
     repository: 'https://github.com/KHALIDKARROUM/blackjack-rl',
     demo: 'https://khalidkarroum.github.io/blackjack-rl/web/',
     demoLabel: 'Play online',
@@ -319,12 +319,12 @@ export const projects: Project[] = [
     tech: ['Python', 'NumPy', 'Numba', 'JavaScript', 'GitHub Actions'],
     screenshots: [
       {
-        src: '/projects/blackjack-rl/game.png',
-        alt: 'The online card counting game. On the left, a hand lost 21 to 20 with a bet of 32, and seven chips from 1 to 64. On the right, the bets of three agents with different goals, and how each bet would change the points: up by 1.2% with 16, down by 12% with 64.',
+        src: '/projects/blackjack-rl/game.jpg',
+        alt: 'The online card counting game, drawn like a casino table. The player has 16 against a king, with a bet of 32. On the right, two agents disagree: the one that counts would stand, and the one that sees every card would hit, because 3 of the 26 unseen cards are 5s. Below, a chart shows how many cards of each value are left.',
         caption:
-          'The card counting game, with the agents’ view switched on. This hand was lost with good decisions. On the right, what each bet does to your points: 16 makes them grow, 64 makes them shrink.',
+          'The card counting game, with the agents’ view switched on. The count says stand, but the agent that sees every card would hit, because many 5s are left. The exact calculator agrees with it.',
         width: 1920,
-        height: 1314,
+        height: 1500,
       },
       {
         src: '/projects/blackjack-rl/counting.png',
@@ -350,6 +350,14 @@ export const projects: Project[] = [
         width: 1935,
         height: 735,
       },
+      {
+        src: '/projects/blackjack-rl/every-card.png',
+        alt: 'Two charts. Left, the loss against perfect play: the four networks that see every card go from 0.0036 per hand after 1 million training hands to 0.0004 after 30 million, against 0.0034 for the network that sees the count and 0.0058 for the book strategy. Right, the change in the value of the next hand when one card leaves the deck: plus 0.0065 for a 5, plus 0.0027 for a 2, and minus 0.0057 for an ace.',
+        caption:
+          'Left: with every card in view, the agent gets close to perfect play. Right: what the next hand gains when one card is gone. The count treats a 5 like a 2, but the 5 matters more than twice as much.',
+        width: 1935,
+        height: 735,
+      },
     ],
     metrics: [
       {
@@ -359,16 +367,16 @@ export const projects: Project[] = [
           'After 1 million training hands, mean of 8 runs. The best possible play gets −0.034 and random moves −0.510. A win counts 1, or 2 after a double.',
       },
       {
-        label: 'With card counting',
-        value: '+0.03',
+        label: 'With one real deck',
+        value: '+0.04',
         context:
-          'One deck, betting 1 or 8, tested on 80 million new hands. With six decks and the same bets, the agent still loses a little (−0.003).',
+          'Seeing every card left and betting 1 or 8, tested on 80 million new hands. The agent that only knows the count gets +0.03 with the same bets.',
       },
       {
-        label: 'Hands, network vs table',
-        value: '10× fewer',
+        label: 'Loss against perfect play',
+        value: '0.0004',
         context:
-          'The network reaches −0.0047 after 1 million hands, and the table −0.0046 after 10 million. With 30 million hands, they are equal.',
+          'Per hand, for the agent that sees every card, always betting 1. The agent that only knows the count loses 0.0034, and the book strategy 0.0058.',
       },
     ],
     architecture: [
@@ -400,6 +408,7 @@ export const projects: Project[] = [
           'Monte Carlo waits for the end of the hand, then learns from the real result.',
           'Q-learning learns after every move, from its own estimate of the next situation. It needs fewer hands at the start: −0.094 after 10,000 hands, against −0.105 for Monte Carlo.',
           'The neural network has one hidden layer and its own training code. It has 1,091 numbers to learn, against 9,240 for the table.',
+          'With card counting, it learns from about 10 times fewer hands than the table: it reaches −0.0047 after 1 million, and the table −0.0046 after 10 million. With 30 million hands, they are equal.',
         ],
       },
       {
@@ -427,15 +436,30 @@ export const projects: Project[] = [
         ],
       },
       {
+        id: 'every-card',
+        title: 'Seeing every card left',
+        summary:
+          'The count is a rough summary: it gives the same +1 to every small card. The last agent sees how many cards of each value are left. That makes more than 17 million different decks, far too many for a table, so four neural networks learn alone and the agent uses the mean of their answers.',
+        bullets: [
+          'It loses 0.0004 per hand against perfect play, compared with 0.0034 for the agent that only knows the count.',
+          'Better information beats more practice: after 3 million hands each, the four networks already play better than the counting agent after 30 million.',
+          'Together, they lose half as much as one network alone, because each one makes different mistakes. The price is four times more training hands.',
+          'The same count can hide two answers. With 16 against a 10, a count of 0 and 42 cards left, it is better to hit if all the 5s are left, and to stand if they are all gone. The agent finds both.',
+          'It only chooses the moves. Its bets still follow the count.',
+        ],
+      },
+      {
         id: 'validation',
         title: 'Validation',
         summary:
-          'The basic game is small enough to work out the perfect strategy from the card odds. The agents never see it: it is only used to grade them, without any luck.',
+          'Two exact calculators work out the best play from the card odds: one for the basic game, and one for any cards left in a real deck. The agents never see them: they are only used to grade each move by its exact value, not by the luck of a hand.',
         bullets: [
+          'The two calculators give the same answers on a very large deck.',
           'Comparisons use several random seeds or thousands of players, because one run can just be lucky.',
           'The network’s gradients are checked against numerical ones.',
-          'The web page has its own checks: its games must give the same average results as the Python ones.',
+          'The web page has its own checks: its games must give the same average results as the Python ones, and its networks the same answers.',
           'The checks run on GitHub Actions with Python 3.11 and 3.14, and one command trains the agent and opens the game.',
+          'The libraries are installed in exact versions and checked by their hashes, and the page has a Content Security Policy that only lets it run its own files.',
         ],
       },
       {
@@ -445,10 +469,10 @@ export const projects: Project[] = [
           'The game is simplified, and the advantage from counting is small next to the luck.',
         bullets: [
           'There is no split, so the results do not describe a full casino game.',
-          'The agent that wins on average is ahead only 57% of the time after 1,000 hands, and 96% after 100,000.',
+          'The counting agent that bets 1 or 8 is ahead only 57% of the time after 1,000 hands, and 96% after 100,000.',
           'A good way of betting cannot replace a small start: with 100 points, 64% of the players still go broke.',
-          'Counting beats the dealer with one deck. With six decks, the same training and the same bets were not enough.',
-          'To reach the same level, the network needs about twice the computing time of the table.',
+          'Counting beats the dealer with one deck. With six decks, the same training and the same bets were not enough (−0.003 per hand), and the agent that sees every card was only trained with one deck.',
+          'To reach the same level, the small network needs about twice the computing time of the table.',
           'This is a project to learn reinforcement learning, not advice to gamble.',
         ],
       },
@@ -471,9 +495,11 @@ export const projects: Project[] = [
       'More training does not fix a bad way of exploring. It can make the mistake more certain.',
       'An agent does exactly what you reward. Choosing the goal is part of the work.',
       'One result says very little about a decision. A fair grade needs many hands, or a way to remove the luck.',
-      'A smarter model is not always the better choice. Here, the network saves hands but not time.',
+      'A smarter model is not always the better choice. With the count, the network saves hands but not time. It became necessary only when the agent could see every card.',
+      'Better information can be worth more than more training.',
     ],
     futureImprovements: [
+      'Let the agent that sees every card choose its bets too.',
       'Add splitting pairs, to get closer to the real game.',
       'Try a game that is too large for an exact answer, such as Connect Four.',
     ],
