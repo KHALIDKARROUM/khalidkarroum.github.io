@@ -1,41 +1,40 @@
 import { profile } from '@/data/profile';
 
+const { internship } = profile;
+
+export const availabilityRows = [
+  { label: 'Preferred start', value: internship.startDate },
+  { label: 'Duration', value: internship.duration },
+  { label: 'Target roles', value: internship.targetRoles.join(' · ') },
+  {
+    label: 'Remote work',
+    value:
+      internship.remote === undefined
+        ? 'To discuss'
+        : internship.remote
+          ? 'Open to remote work'
+          : 'On-site preferred',
+  },
+  {
+    label: 'Relocation',
+    value:
+      internship.relocation === undefined
+        ? 'To discuss'
+        : internship.relocation
+          ? 'Open to relocation'
+          : 'Based in Skhirate / Rabat',
+  },
+];
+
 export function AvailabilityDetails() {
-  const { internship } = profile;
   return (
     <dl className="availability-details" aria-label="Internship availability">
-      <div>
-        <dt>Preferred start</dt>
-        <dd>{internship.startDate}</dd>
-      </div>
-      <div>
-        <dt>Duration</dt>
-        <dd>{internship.duration}</dd>
-      </div>
-      <div className="availability-roles">
-        <dt>Target roles</dt>
-        <dd>{internship.targetRoles.join(' · ')}</dd>
-      </div>
-      <div>
-        <dt>Remote work</dt>
-        <dd>
-          {internship.remote === undefined
-            ? 'To discuss'
-            : internship.remote
-              ? 'Open to remote work'
-              : 'On-site preferred'}
-        </dd>
-      </div>
-      <div>
-        <dt>Relocation</dt>
-        <dd>
-          {internship.relocation === undefined
-            ? 'To discuss'
-            : internship.relocation
-              ? 'Open to relocation'
-              : 'Based in Skhirate / Rabat'}
-        </dd>
-      </div>
+      {availabilityRows.map((row) => (
+        <div key={row.label}>
+          <dt>{row.label}</dt>
+          <dd>{row.value}</dd>
+        </div>
+      ))}
     </dl>
   );
 }

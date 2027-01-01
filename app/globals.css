@@ -411,6 +411,7 @@ main:focus {
   gap: 8px;
   font: 400 11.5px var(--mono);
   color: var(--muted);
+  white-space: nowrap;
 }
 .menu-toggle {
   display: none;
@@ -1754,6 +1755,296 @@ main {
   font-size: 15px;
 }
 
+/* ── Console ─────────────────────────────────────────────── */
+
+.console-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: auto;
+  padding: 0 12px 0 10px;
+  font: 400 12px/1 var(--mono);
+}
+.console-toggle svg {
+  color: var(--accent-text);
+}
+
+.console {
+  width: min(840px, calc(100% - 36px));
+  max-width: none;
+  height: min(660px, calc(100dvh - 72px));
+  max-height: none;
+  padding: 0;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 8px 8px 0 var(--accent);
+}
+.console[open] {
+  animation: rise 350ms var(--ease) both;
+}
+.console::backdrop {
+  background: #161512a6;
+}
+:root[data-theme='dark'] .console::backdrop {
+  background: #000000b8;
+}
+/* Keep the page still behind the console on touch screens. With a mouse,
+   hiding the scrollbar would make the page jump sideways. */
+@media (hover: none) {
+  html:has(.console[open]) {
+    overflow: hidden;
+  }
+}
+.console-frame {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.console-head {
+  align-items: center;
+  padding: 0 0 0 20px;
+}
+.console-head button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 42px;
+  padding: 0 20px;
+  border: 0;
+  background: none;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+.console-head button:hover {
+  color: var(--accent-text);
+}
+
+.console-log {
+  flex: 1;
+  min-height: 0;
+  padding: 26px 20px 30px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--muted) transparent;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.console-intro {
+  font: 400 clamp(32px, 5vw, 44px) / 1.02 var(--serif);
+  letter-spacing: -0.02em;
+}
+.console-intro em {
+  color: var(--accent-text);
+}
+.console-note {
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.console-intro + .console-note {
+  margin-top: 10px;
+}
+
+/* One notebook cell: the command, then its answer */
+.console-entry {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+  row-gap: 10px;
+  padding-top: 22px;
+}
+.console-entry + .console-entry {
+  margin-top: 22px;
+  border-top: 1px dashed var(--rule);
+}
+.console-prompt {
+  font: 400 12.5px/1.9 var(--mono);
+  color: var(--accent-text);
+  white-space: nowrap;
+}
+.console-prompt.is-out {
+  color: var(--muted);
+}
+.console-input-echo {
+  font: 500 14px/1.7 var(--mono);
+}
+.console-output {
+  color: var(--ink-2);
+}
+.console-output > :not(:first-child) {
+  margin-top: 14px;
+}
+.console-title {
+  font: 400 32px/1.05 var(--serif);
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.console-title:not(:first-child) {
+  margin-top: 26px;
+}
+.console-output a,
+.console-run {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 4px;
+}
+.console-output a:hover,
+.console-run:hover {
+  color: var(--accent-text);
+}
+.console-output a svg {
+  display: inline;
+  margin-left: 4px;
+  vertical-align: -1px;
+}
+.console-run {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 500 0.92em var(--mono);
+  cursor: pointer;
+}
+.console-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+}
+
+.console-rows > div {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 16px;
+  padding: 8px 0;
+  border-top: 1px dashed var(--rule);
+}
+.console-rows > div:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.console-rows dt {
+  font: 400 12.5px/1.9 var(--mono);
+  color: var(--muted);
+}
+.console-rows dd {
+  color: var(--ink-2);
+}
+.console-rows dd span {
+  display: block;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.console-help > div {
+  padding: 3px 0;
+  border: 0;
+}
+
+.console-projects {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.console-projects li {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  padding: 10px 0;
+  border-top: 1px dashed var(--rule);
+}
+.console-projects li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.console-projects li > span {
+  font: 400 12px/2.3 var(--mono);
+  color: var(--accent-text);
+}
+.console-projects a {
+  font: 400 24px/1.1 var(--serif);
+  text-decoration-color: transparent;
+}
+.console-projects a:hover {
+  font-style: italic;
+}
+.console-projects p {
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.console-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 12px 20px;
+  border-top: 1px solid var(--rule);
+}
+.console-suggestions button {
+  padding: 5px 10px;
+  border: 1px solid var(--rule);
+  background: transparent;
+  font: 400 12.5px var(--mono);
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    color 160ms ease;
+}
+.console-suggestions button:hover {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+.console-form {
+  display: flex;
+  align-items: center;
+  border-top: 1px solid var(--rule-strong);
+}
+.console-form .console-prompt {
+  flex: 0 0 94px;
+  padding-left: 20px;
+}
+.console-form input {
+  flex: 1;
+  min-width: 0;
+  height: 54px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  /* 16px keeps iOS from zooming in when the field gets the focus. */
+  font: 400 16px var(--mono);
+  caret-color: var(--accent);
+}
+.console-form input::placeholder {
+  color: var(--muted);
+  opacity: 0.7;
+}
+.console-form:focus-within {
+  background: var(--paper-3);
+  box-shadow: inset 0 2px 0 var(--accent);
+}
+.console-submit {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.console-submit:hover {
+  color: var(--accent-text);
+}
+.console-submit:focus-visible {
+  outline-offset: -4px;
+}
+
 /* ── 404 ─────────────────────────────────────────────────── */
 
 .not-found h1 {
@@ -1766,6 +2057,16 @@ main {
 }
 
 /* ── Responsive ──────────────────────────────────────────── */
+
+@media (min-width: 1081px) and (max-width: 1160px) {
+  .console-toggle {
+    width: 36px;
+    padding: 0;
+  }
+  .console-toggle span {
+    display: none;
+  }
+}
 
 @media (max-width: 1080px) {
   .masthead-status {
@@ -1810,9 +2111,42 @@ main {
   }
   .masthead-inner {
     grid-template-columns: 1fr auto;
+    gap: 12px;
+  }
+  .masthead-actions {
+    gap: 8px;
   }
   .menu-toggle {
     display: inline-grid;
+  }
+  .console-toggle {
+    width: 36px;
+    padding: 0;
+  }
+  .console-toggle span {
+    display: none;
+  }
+  .console {
+    height: calc(100dvh - 36px);
+    box-shadow: 5px 5px 0 var(--accent);
+  }
+  .console-entry {
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 4px 14px;
+  }
+  .console-entry .is-out,
+  .console-output {
+    grid-column: 1 / -1;
+  }
+  .console-rows:not(.console-help) > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .console-help > div {
+    grid-template-columns: 120px minmax(0, 1fr);
+  }
+  .console-suggestions button {
+    padding: 8px 12px;
   }
   .masthead-nav {
     position: absolute;

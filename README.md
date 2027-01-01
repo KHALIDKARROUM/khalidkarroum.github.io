@@ -6,6 +6,8 @@ The home page introduces Khalid and showcases his existing projects, skills, edu
 
 The theme button in the header switches between light (paper) and dark (ink) appearances and remembers the choice in your browser. Without a saved choice, the site follows the system setting. On narrow screens, the menu button opens the navigation.
 
+The Console button in the header, or Ctrl+K (⌘K on a Mac), opens a small command line styled as a notebook. Visitors type commands such as `projects`, `show 2`, `open tailrisk`, `skills`, `availability`, or `cv`, and the answer appears below as a notebook cell. `help` lists every command. Any other word searches the projects and skills, and common commands also have short or French names (`ls`, `dispo`, `projets`).
+
 ## Pages
 
 - `/` — introduction, about, skills, project gallery, and contact
@@ -43,7 +45,10 @@ For the Vercel build, run `npm run build:vercel`.
 - `data/skills.ts` — skill groups
 - `data/education.ts` — education from baccalaureate to master’s studies and expected graduation
 - `data/experience.ts` — professional experience, project responsibilities, and technologies
+- `components/portfolio/console-commands.tsx` — console commands, their other names, and their answers
 - `app/globals.css` — shared styles
+
+The console reads the same data files as the pages, so its answers stay up to date. To add a command, add an entry to `commands`; it then appears in `help` and in Tab completion.
 
 Email, LinkedIn, GitHub, and the CV are shown on the Contact page and in the shared contact links. Edit `data/profile.ts` to maintain contact details and the preferred start, duration, target roles, and remote/relocation preferences. An undefined work preference is shown as “To discuss”; set it only when confirmed. Keep education and experience dates tied to confirmed information.
 

@@ -2,35 +2,14 @@
 
 import { useSyncExternalStore } from 'react';
 import { Moon, Sun } from 'lucide-react';
-
-const themeEvent = 'portfolio-theme-change';
-
-function subscribe(onChange: () => void) {
-  window.addEventListener(themeEvent, onChange);
-  return () => window.removeEventListener(themeEvent, onChange);
-}
-
-function isDarkMode() {
-  return document.documentElement.dataset.theme === 'dark';
-}
+import { changeTheme, isDarkMode, subscribeToTheme } from '@/lib/theme';
 
 export function ThemeToggle() {
   const darkMode = useSyncExternalStore<boolean | undefined>(
-    subscribe,
+    subscribeToTheme,
     isDarkMode,
     () => undefined,
   );
-
-  function changeTheme(dark: boolean) {
-    const theme = dark ? 'dark' : 'light';
-    document.documentElement.dataset.theme = theme;
-    try {
-      localStorage.setItem('portfolio-theme', theme);
-    } catch {
-      // The switch still works when browser storage is unavailable.
-    }
-    window.dispatchEvent(new Event(themeEvent));
-  }
 
   return (
     <button

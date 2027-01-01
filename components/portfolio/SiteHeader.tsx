@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { profile } from '@/data/profile';
+import { SiteConsole } from './SiteConsole';
 import { ThemeToggle } from './ThemeToggle';
 
 const navigation = [
@@ -57,6 +58,7 @@ export function SiteHeader() {
           <span className="masthead-status">
             <i aria-hidden="true" /> Open to PFE · Feb 2027
           </span>
+          <SiteConsole onOpen={() => setMenuOpen(false)} />
           <ThemeToggle />
           <button
             className="icon-button menu-toggle"
